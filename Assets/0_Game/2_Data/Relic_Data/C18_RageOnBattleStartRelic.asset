@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff52ff7216b193b459b7fff8e40e5c72, type: 3}
+  m_Name: C18_RageOnBattleStartRelic
+  m_EditorClassIdentifier: Assembly-CSharp::RageOnBattleStartRelic
+  relicName: Blood Candle
+  icon: {fileID: 7883001371577002589, guid: 1287e9634f2ea8e4d9f101a02561deb0, type: 3}
+  rarity: 0
+  defaultDescription: At the start of each combat, gain 1 Rage.
+  upgradeDescription: At the start of each combat, gain 2 Rage.
+  loreDescription: 
+  canSell: 1
+  canUpgrade: 1
+  gold_Buy: 130
+  gold_Sell: 50
+  maxLevel: 2
+  upgradeCost: 100
+  conditionType: 3
+  defaultDuration: 1
+  upgradeDuration: 2

@@ -39,6 +39,35 @@ public class DraggableCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
             PlaySelfCast.blocksRaycasts = false;
     }
 
+    private void UpdateSelfCastHover(PointerEventData eventData)
+    {
+        if (playSelfCast == null || playSelfCast.cardDropHelper == null)
+            return;
+
+        bool isSelfCast = false;
+
+        if (cardDisplay != null && cardDisplay.cardInstance != null)
+        {
+            CardData data = cardDisplay.cardInstance.data;
+            isSelfCast = data.IsSelfCast();
+        }
+
+        RectTransform targetRect = playSelfCast.GetComponent<RectTransform>();
+
+        bool isHovering = false;
+
+        if (isSelfCast && targetRect != null)
+        {
+            isHovering = RectTransformUtility.RectangleContainsScreenPoint(
+                targetRect,
+                eventData.position,
+                eventData.pressEventCamera
+            );
+        }
+
+        playSelfCast.cardDropHelper.enabled = isHovering;
+    }
+
     private IEnumerator CheckManaWhileDragging()
     {
         yield return new WaitForSeconds(manaRevertDelay);
@@ -107,7 +136,6 @@ public class DraggableCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        //if (GameStage.Instance.isBusy || CardPileViewer.IsSelecting) { eventData.pointerDrag = null; return; }
         validDrop = false;
 
         originalBox = transform.parent;
@@ -120,17 +148,17 @@ public class DraggableCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
         canvasGroup.blocksRaycasts = false;
 
-        if (cardDisplay != null)
+        if (cardDisplay != null && cardDisplay.cardInstance != null)
         {
-            CardData data = cardDisplay.GetCardData();
+            CardData data = cardDisplay.cardInstance.data;
 
-            if (data != null && (data.IsSelfCast() || data.IsAllCast()))
-                PlaySelfCast.blocksRaycasts = true;
-            else
-                PlaySelfCast.blocksRaycasts = false;
+            if (PlaySelfCast != null)
+            {
+                PlaySelfCast.blocksRaycasts =
+                    data.IsSelfCast() || data.IsAllCast();
+            }
         }
 
-        // Kiểm tra mana sau 0.5 giây
         if (manaCheckCoroutine != null)
             StopCoroutine(manaCheckCoroutine);
 
@@ -138,11 +166,16 @@ public class DraggableCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         {
             manaCheckCoroutine = StartCoroutine(CheckManaWhileDragging());
         }
+
+        if (playSelfCast != null && playSelfCast.cardDropHelper != null)
+            playSelfCast.cardDropHelper.enabled = false;
     }
 
     public void OnDrag(PointerEventData eventData)
     {
         rectTransform.anchoredPosition += eventData.delta / canvas.scaleFactor;
+
+        UpdateSelfCastHover(eventData);
     }
 
     public void OnEndDrag(PointerEventData eventData)
@@ -154,15 +187,20 @@ public class DraggableCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         }
 
         if (!validDrop)
-        {
             RevertToHand();
-            playSelfCast.cardDropHelper.enabled = false;
-        }
+
         validDrop = false;
+
         canvasGroup.blocksRaycasts = true;
-        PlaySelfCast.blocksRaycasts = false;
-        PlaySelfCast.alpha = 0;
-        playSelfCast.cardDropHelper.enabled = false;
+
+        if (PlaySelfCast != null)
+        {
+            PlaySelfCast.blocksRaycasts = false;
+            PlaySelfCast.alpha = 0;
+        }
+
+        if (playSelfCast != null && playSelfCast.cardDropHelper != null)
+            playSelfCast.cardDropHelper.enabled = false;
     }
 
     public void RevertToHand()

@@ -15,6 +15,7 @@ public class EnemyView : Character
     [Header("Intent_Helper")]
     public EnemyActionTypeIcon typeIcons;
     public EnemyIntentUI intentUI;
+    public Animator enemyIntent_Helper;
 
     [Header("Helper")]
     public Transform avatarImage;
@@ -26,10 +27,17 @@ public class EnemyView : Character
     public EnemySystem system;
     public Spot currentSlot;
 
+    public ParticleSystem hit_Partical;
+
     [Header("Enemy Type")]
     public bool isBoss = false;
     private bool isActive = true;
-    private int nextActionIndex = 0; 
+    private int nextActionIndex = 0;
+
+    [Header("Attack Timing")]
+    [SerializeField] private float hitEventTimeout = 0.6f;
+    [SerializeField] private float animEndTimeout = 1.5f;
+    private bool hitFired;
 
     private List<EnemyActionInstance> actionPattern;
     private int currentActionIndex = 0;
@@ -141,18 +149,27 @@ public class EnemyView : Character
 
     public override void TakeDamage(int amount)
     {
+        int hpBefore = stats.currentHP;
+
         base.TakeDamage(amount);
+
+        hit_Partical?.Play();
+
         if (animator != null)
-        {
             animator.SetTrigger("Hit");
+
+        if (stats.currentHP < hpBefore)
+        {
+            UIShake.instance.ShakeLight();
         }
+
         if (stats.currentHP <= 0 && isActive)
         {
             canvas.SetActive(false);
+
             if (system != null)
-            {
                 system.OnEnemyDied(this);
-            }
+
             isActive = false;
             StartCoroutine(Die());
         }
@@ -169,80 +186,81 @@ public class EnemyView : Character
         return enemyData.overrideValuesPattern[index].values;
     }
 
-    public void PerformAction(Character target)
+    public void SetIntentAction(bool value)
     {
-        if (actionPattern == null || actionPattern.Count == 0) return;
+        if (enemyIntent_Helper != null)
+            enemyIntent_Helper.SetBool("action", value);
+    }
+    public void AnimEvent_Hit() => hitFired = true;
+    public IEnumerator PerformActionRoutine(Character target)
+    {
+        if (actionPattern == null || actionPattern.Count == 0) yield break;
+        // 1. Chọn action (chưa tác dụng gì)
+        int index = SelectActionIndex();
+        if (index < 0 || index >= actionPattern.Count)
+        {
+            ShowNextIntent();
+            yield break;
+        }
+        EnemyActionInstance action = actionPattern[index];
 
+        // 2. Phát anim
+        hitFired = false;
+        string trigger = null;
+        enemyIntent_Helper.SetBool("action", true);
+        if (action.Type == Type.Attack || action.Type == Type.BadBuff) trigger = "Attack";
+        else if (action.Type == Type.Buff) trigger = "Up";
+
+        if (animator != null && trigger != null)
+        {
+            animator.SetTrigger(trigger);
+
+            // 3. Chờ khung hình đòn trúng (có timeout phòng khi quên gắn event)
+            float t = 0f;
+            while (!hitFired && t < hitEventTimeout)
+            {
+                t += Time.deltaTime;
+                yield return null;
+            }
+        }
+
+        // 4. Giờ mới gây damage / effect
+        action.Apply(this, target, GetOverrides(index));
+
+        // 5. Cooldown + index + intent
+        for (int i = 0; i < actionPattern.Count; i++)
+            if (i != index && actionPattern[i].currentCooldown > 0)
+                actionPattern[i].currentCooldown--;
+
+        if (isBoss) currentActionIndex = (index + 1) % actionPattern.Count;
+
+        // 6. Chờ anim chạy hết
+        if (animator != null && trigger != null)
+            yield return WaitAnimEnd();
+        ShowNextIntent();
+
+    }
+    private int SelectActionIndex()
+    {
         if (isBoss)
         {
-            int startIndex = currentActionIndex;
-            do
-            {
-                EnemyActionInstance action = actionPattern[currentActionIndex];
-
-                if (action.currentCooldown <= 0)
-                {
-                    action.Apply(this, target, GetOverrides(currentActionIndex));
-
-                    if (animator != null)
-                    {
-                        if (action.Type == Type.Attack || action.Type == Type.BadBuff)
-                            animator.SetTrigger("Attack");
-
-                        else if (action.Type == Type.Buff)
-                            animator.SetTrigger("Up");
-                    }
-
-                    for (int i = 0; i < actionPattern.Count; i++)
-                    {
-                        if (i != currentActionIndex &&
-                            actionPattern[i].currentCooldown > 0)
-                        {
-                            actionPattern[i].currentCooldown--;
-                        }
-                    }
-
-                    currentActionIndex = (currentActionIndex + 1) % actionPattern.Count;
-
-                    ShowNextIntent();
-                    break;
-                }
-
-                currentActionIndex = (currentActionIndex + 1) % actionPattern.Count;
-
-            } while (currentActionIndex != startIndex);
+            int idx = PeekNextActionIndexBoss();
+            // Peek trả về currentActionIndex nếu không có action nào sẵn sàng
+            return actionPattern[idx].currentCooldown <= 0 ? idx : -1;
         }
-        else
+        return nextActionIndex;   // đã random sẵn ở ShowNextIntent (intent hiển thị = action thực thi)
+    }
+    private IEnumerator WaitAnimEnd()
+    {
+        var info = animator.GetCurrentAnimatorStateInfo(0);
+        int stateHash = info.shortNameHash;
+        float t = 0f;
+        while (t < animEndTimeout)
         {
-            if (nextActionIndex < 0 || nextActionIndex >= actionPattern.Count)
-            {
-                ShowNextIntent();
-                return;
-            }
-
-            EnemyActionInstance action = actionPattern[nextActionIndex];
-
-            action.Apply(this, target, GetOverrides(nextActionIndex));
-
-            if (animator != null)
-            {
-                if (action.Type == Type.Attack || action.Type == Type.BadBuff)
-                    animator.SetTrigger("Attack");
-
-                else if (action.Type == Type.Buff)
-                    animator.SetTrigger("Up");
-            }
-
-            for (int i = 0; i < actionPattern.Count; i++)
-            {
-                if (i != nextActionIndex &&
-                    actionPattern[i].currentCooldown > 0)
-                {
-                    actionPattern[i].currentCooldown--;
-                }
-            }
-
-            ShowNextIntent();
+            info = animator.GetCurrentAnimatorStateInfo(0);
+            if (info.shortNameHash != stateHash || info.normalizedTime >= 1f) break;
+            t += Time.deltaTime;
+            yield return null;
         }
     }
 

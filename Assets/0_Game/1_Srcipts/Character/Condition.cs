@@ -9,11 +9,13 @@ public enum ConditionType
     Blind, // change to miss
     Fragile, // -50% shield gain
     Injury, // deal x damage at turn
-    Mark, // force crit
+    Mark, // force crit/ deal crit damage on marked target
     Weakened,// deal less damage
     Vulnerable, // take more damage
-    Poisoned, 
-    Entangled
+    Poisoned, // deal x damage at start turn, -1 duration
+    Entangled, // cannot attack
+    NoBlock, // cannot gain shield
+
 }
 
 public enum ConditionOwner

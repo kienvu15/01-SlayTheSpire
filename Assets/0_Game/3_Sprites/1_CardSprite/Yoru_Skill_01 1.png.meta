@@ -1,0 +1,805 @@
+fileFormatVersion: 2
+guid: abb6a1c2ecbc6894486d6628f5cf6cfa
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2661524414693711925
+    second: Yoru_Skill_01 1_0
+  - first:
+      213: -1470505272869046612
+    second: Yoru_Skill_01 1_1
+  - first:
+      213: -7804918139097012039
+    second: Yoru_Skill_01 1_2
+  - first:
+      213: -5533550379378075626
+    second: Yoru_Skill_01 1_3
+  - first:
+      213: -864166092402290260
+    second: Yoru_Skill_01 1_4
+  - first:
+      213: -8817031379908831446
+    second: Yoru_Skill_01 1_5
+  - first:
+      213: -6341075939578069538
+    second: Yoru_Skill_01 1_6
+  - first:
+      213: -611004589041509788
+    second: Yoru_Skill_01 1_7
+  - first:
+      213: 2376883775981284988
+    second: Yoru_Skill_01 1_8
+  - first:
+      213: -6491959076473616564
+    second: Yoru_Skill_01 1_9
+  - first:
+      213: -4073670822205821702
+    second: Yoru_Skill_01 1_10
+  - first:
+      213: 3344701944414976282
+    second: Yoru_Skill_01 1_11
+  - first:
+      213: 5376744714692335677
+    second: Yoru_Skill_01 1_12
+  - first:
+      213: 157681471403426799
+    second: Yoru_Skill_01 1_13
+  - first:
+      213: 4546452283434290818
+    second: Yoru_Skill_01 1_14
+  - first:
+      213: 3078327103225290197
+    second: Yoru_Skill_01 1_15
+  - first:
+      213: -7864860090928157016
+    second: Yoru_Skill_01 1_16
+  - first:
+      213: 2552205130809406615
+    second: Yoru_Skill_01 1_17
+  - first:
+      213: -2352282756060074177
+    second: Yoru_Skill_01 1_18
+  - first:
+      213: 7423185469370473091
+    second: Yoru_Skill_01 1_19
+  - first:
+      213: 7019497121565766381
+    second: Yoru_Skill_01 1_20
+  - first:
+      213: 6232968649712962650
+    second: Yoru_Skill_01 1_21
+  - first:
+      213: -5316612033405293880
+    second: Yoru_Skill_01 1_22
+  - first:
+      213: 6864239670376995443
+    second: Yoru_Skill_01 1_23
+  - first:
+      213: -6420118997742893687
+    second: Yoru_Skill_01 1_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 1281
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcfd62d65ad501bd0800000000000000
+      internalID: -2661524414693711925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_1
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 1281
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca63d42de37b79be0800000000000000
+      internalID: -1470505272869046612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_2
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 1281
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b8ae120e4c5fa390800000000000000
+      internalID: -7804918139097012039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_3
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 1281
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 618117a7f31e433b0800000000000000
+      internalID: -5533550379378075626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_4
+      rect:
+        serializedVersion: 2
+        x: 1746
+        y: 1281
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca19c6b748dd104f0800000000000000
+      internalID: -864166092402290260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_5
+      rect:
+        serializedVersion: 2
+        x: 2189
+        y: 1281
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a27df03bcac93a580800000000000000
+      internalID: -8817031379908831446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_6
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 971
+        width: 423
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edd3ca78709fff7a0800000000000000
+      internalID: -6341075939578069538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_7
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 971
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46a1c0240964587f0800000000000000
+      internalID: -611004589041509788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_8
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 971
+        width: 423
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ee0c373336cf020800000000000000
+      internalID: 2376883775981284988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_9
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 971
+        width: 423
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c47ca66ad9de7e5a0800000000000000
+      internalID: -6491959076473616564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_10
+      rect:
+        serializedVersion: 2
+        x: 1745
+        y: 971
+        width: 423
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afc6c8e68f96777c0800000000000000
+      internalID: -4073670822205821702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_11
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 662
+        width: 423
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a19b96c82b4ca6e20800000000000000
+      internalID: 3344701944414976282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_12
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 662
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d38123fa4d80e9a40800000000000000
+      internalID: 5376744714692335677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_13
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 662
+        width: 423
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe389aa7672303200800000000000000
+      internalID: 157681471403426799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_14
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 662
+        width: 423
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e4d5e734e381f30800000000000000
+      internalID: 4546452283434290818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_15
+      rect:
+        serializedVersion: 2
+        x: 1745
+        y: 662
+        width: 423
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd5332d03a68ba20800000000000000
+      internalID: 3078327103225290197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_16
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 345
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aea418ca676ad290800000000000000
+      internalID: -7864860090928157016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_17
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 345
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 794f2d75b014b6320800000000000000
+      internalID: 2552205130809406615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_18
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 345
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3f23c9db430b5fd0800000000000000
+      internalID: -2352282756060074177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_19
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 345
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38a1babcad3740760800000000000000
+      internalID: 7423185469370473091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_20
+      rect:
+        serializedVersion: 2
+        x: 1748
+        y: 349
+        width: 418
+        height: 290
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de2fdc0f0734a6160800000000000000
+      internalID: 7019497121565766381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_21
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 42
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c894696f3ff7650800000000000000
+      internalID: 6232968649712962650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_22
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 42
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ca6f4436899736b0800000000000000
+      internalID: -5316612033405293880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_23
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 42
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37a17f5ac9da24f50800000000000000
+      internalID: 6864239670376995443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_24
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 42
+        width: 422
+        height: 295
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9854ccb69c727e6a0800000000000000
+      internalID: -6420118997742893687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Yoru_Skill_01 1_25
+      rect:
+        serializedVersion: 2
+        x: 1744
+        y: 44
+        width: 422
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f01008bf20622a947a1db9789899354c
+      internalID: -1618272533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 81367acb7353f604cad5f76b62e6c961
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Yoru_Skill_01 1_0: -2661524414693711925
+      Yoru_Skill_01 1_1: -1470505272869046612
+      Yoru_Skill_01 1_10: -4073670822205821702
+      Yoru_Skill_01 1_11: 3344701944414976282
+      Yoru_Skill_01 1_12: 5376744714692335677
+      Yoru_Skill_01 1_13: 157681471403426799
+      Yoru_Skill_01 1_14: 4546452283434290818
+      Yoru_Skill_01 1_15: 3078327103225290197
+      Yoru_Skill_01 1_16: -7864860090928157016
+      Yoru_Skill_01 1_17: 2552205130809406615
+      Yoru_Skill_01 1_18: -2352282756060074177
+      Yoru_Skill_01 1_19: 7423185469370473091
+      Yoru_Skill_01 1_2: -7804918139097012039
+      Yoru_Skill_01 1_20: 7019497121565766381
+      Yoru_Skill_01 1_21: 6232968649712962650
+      Yoru_Skill_01 1_22: -5316612033405293880
+      Yoru_Skill_01 1_23: 6864239670376995443
+      Yoru_Skill_01 1_24: -6420118997742893687
+      Yoru_Skill_01 1_25: -1618272533
+      Yoru_Skill_01 1_26: 1012474433
+      Yoru_Skill_01 1_27: -1365201610
+      Yoru_Skill_01 1_3: -5533550379378075626
+      Yoru_Skill_01 1_4: -864166092402290260
+      Yoru_Skill_01 1_5: -8817031379908831446
+      Yoru_Skill_01 1_6: -6341075939578069538
+      Yoru_Skill_01 1_7: -611004589041509788
+      Yoru_Skill_01 1_8: 2376883775981284988
+      Yoru_Skill_01 1_9: -6491959076473616564
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

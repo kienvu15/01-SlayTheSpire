@@ -18,10 +18,12 @@ public class EnemyTurnAction : GameAction
             if (e == null || e.stats.currentHP <= 0) continue;
             if (player.stats.currentHP <= 0) break;
 
-            if (e.isStunned) { e.TickStun(); continue; }   // xem lưu ý 2
+            if (e.isStunned) { e.TickStun(); continue; }
 
-            e.PerformAction(player);
-            yield return new WaitForSeconds(0.3f);                                     // nhịp tối thiểu (animation Attack)
+            // anim -> hit -> Apply -> anim xong
+            yield return e.StartCoroutine(e.PerformActionRoutine(player));
+
+            // Chờ projectile/impact do Apply sinh ra
             yield return NewAttackImpactManager.Instance.WaitForAllImpacts(1.5f);
             yield return new WaitForSeconds(0.2f);                                     // thở một chút
         }

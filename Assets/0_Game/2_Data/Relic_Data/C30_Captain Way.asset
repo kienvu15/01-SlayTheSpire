@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a80a7b95a067cd0419fd0ecfe86268e0, type: 3}
+  m_Name: C30_Captain Way
+  m_EditorClassIdentifier: Assembly-CSharp::ShieldThornsRelic
+  relicName: Captain Way
+  icon: {fileID: 1412036231348986940, guid: 1287e9634f2ea8e4d9f101a02561deb0, type: 3}
+  rarity: 0
+  defaultDescription: Whenever you are attacked, if you have armor, deal 5 damage
+    to the attacker.
+  upgradeDescription: Whenever you are attacked, if you have armor, deal 8 damage
+    to the attacker.
+  loreDescription: 
+  canSell: 1
+  canUpgrade: 1
+  gold_Buy: 80
+  gold_Sell: 20
+  maxLevel: 2
+  upgradeCost: 50
+  defaultDamage: 5
+  upgradeDamage: 8

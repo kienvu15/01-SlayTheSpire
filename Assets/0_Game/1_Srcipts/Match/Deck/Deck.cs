@@ -22,7 +22,6 @@ public class Deck : MonoBehaviour
     [Header("UI Debug")]
     public bool hasDrawFisrtRow = false;
     public TextMeshProUGUI[] deckCountText;
-    public TextMeshProUGUI discardCountText;
     public TextMeshProUGUI allCardCount;
 
     [Header("Animation Settings")]
@@ -48,20 +47,14 @@ public class Deck : MonoBehaviour
     private List<GameObject> currentHand = new List<GameObject>();
     private List<CardInstance> temporaryCards = new List<CardInstance>();
     private List<CardInstance> temporarilyRemovedCards = new List<CardInstance>();
+    private readonly List<CardInstance> exhaustPile = new();
+    public int ExhaustCount => exhaustPile.Count;
+    public List<CardInstance> GetExhaustPileCards() => new List<CardInstance>(exhaustPile);
 
     [Header("NewSystem")]
     public HandLayout handLayout;
 
-    private void Awake()
-    {
-        instance = this;
-    }
-
-    void Start()
-    {
-        UpdateUI();
-        UpdateAllCardCount();
-    }
+    private void Awake() => instance = this;
 
     // Trả về cùng instance (không clone) để màn nâng cấp sửa trực tiếp được
     public List<CardInstance> GetAllCards()
@@ -81,11 +74,10 @@ public class Deck : MonoBehaviour
     }
 
     #region Build
-    // ================= BUILD =================
-
     // Dùng cái này: bộ bài lưu xuyên suốt run (giữ level đã nâng cấp)
     public void BuildDeck(List<CardInstance> startingCards)
     {
+        exhaustPile.Clear();
         deck.Clear();
         allCards.Clear();
 
@@ -101,7 +93,6 @@ public class Deck : MonoBehaviour
         UpdateUI();
         UpdateAllCardCount();
     }
-
     // Overload cũ: bài mới hoàn toàn, level 1
     public void BuildDeck(List<CardData> startingCards)
     {
@@ -134,22 +125,32 @@ public class Deck : MonoBehaviour
             yield return StartCoroutine(DrawOneCard(currentHand.Count));
             UpdateUI();
         }
+        ManaSystem.instance.EndTurn_Noti();
     }
     private IEnumerator DrawOneCard(int handIndex)
     {
         yield return DrawOneCard(handIndex, DrawAnimationType.Straight);
     }
-    private IEnumerator DrawOneCard(int handIndex, DrawAnimationType animationType)
+    private IEnumerator DrawOneCard(int handIndex, DrawAnimationType animationType, CardInstance forced = null)
     {
-        if (deck.Count == 0 || handParent == null ||
-            pileDeckTransform == null || handLayout == null)
+        CardInstance drawnCard;
+
+        if (forced != null)
+        {
+            drawnCard = forced;
+        }
+        else
+        {
+            if (deck.Count == 0) yield break;
+            drawnCard = deck[0];
+            deck.RemoveAt(0);
+        }
+
+        if (handParent == null || pileDeckTransform == null || handLayout == null)
         {
             Debug.LogError("[DrawOneCard] Deck empty");
             yield break;
         }
-
-        CardInstance drawnCard = deck[0];
-        deck.RemoveAt(0);
 
         GameObject cardGO = Instantiate(cardPrefab, handParent, false);
         currentHand.Add(cardGO);
@@ -221,15 +222,6 @@ public class Deck : MonoBehaviour
                 ).SetEase(Ease.OutCubic)
             );
         }
-
-        sequence.Join(
-            rect.DOLocalRotate(
-                new Vector3(0f, 0f, targetZ + 360f * spinTurns),
-                duration,
-                RotateMode.FastBeyond360
-            ).SetEase(Ease.OutQuad)
-        );
-
         sequence.Join(
             rect.DOScale(Vector3.one, duration).SetEase(Ease.OutBack)
         );
@@ -243,7 +235,23 @@ public class Deck : MonoBehaviour
             draggable.enabled = true;
     }
     #endregion
+    // Thêm các lá mới thẳng vào tay (không qua draw pile)
+    public IEnumerator AddCardsToHand(List<CardInstance> cards, bool temporary, bool exhaustAtEndOfTurn)
+    {
+        if (cards == null || handParent == null || handLayout == null) yield break;
 
+        foreach (var card in cards)
+        {
+            if (card == null) continue;
+
+            card.exhaustAtEndOfTurn = exhaustAtEndOfTurn;
+            allCards.Add(card);
+            if (temporary) temporaryCards.Add(card);
+
+            yield return StartCoroutine(DrawOneCard(currentHand.Count, DrawAnimationType.Straight, card));
+            UpdateUI();
+        }
+    }
     // Thêm vào draw pile tại vị trí chỉ định
     public void AddCardToDrawPile(CardInstance card, DrawPileInsert insert, bool temporary)
     {
@@ -261,8 +269,7 @@ public class Deck : MonoBehaviour
         UpdateUI();
     }
 
-    // Thêm vào discard pile
-
+    // Thêm vào discard pile (Card help, không phải anim chính)
     public void AddCardToDiscardPile(CardInstance card, bool temporary)
     {
         if (card == null || discard == null || IsTemporarilyRemoved(card))
@@ -339,6 +346,15 @@ public class Deck : MonoBehaviour
     }
 
     // ================= TEMPORARY CARDS =================
+    public void ExhaustCard(CardInstance card)
+    {
+        if (card == null) return;
+        exhaustPile.Add(card);
+        UpdateUI();
+    }
+
+    public void ClearExhaustPile() => exhaustPile.Clear();
+
     public void ClearTemporaryCards()
     {
         foreach (CardInstance card in temporaryCards)
@@ -615,16 +631,6 @@ public class Deck : MonoBehaviour
     }
 
     // ================= HAND =================
-    private int GetFirstEmptySlot()
-    {
-        for (int i = 0; i < handParent.childCount; i++)
-        {
-            if (handParent.GetChild(i).childCount == 0)
-                return i;
-        }
-        return -1;
-    }
-
     public void DestroyAndClearHand()
     {
         foreach (GameObject card in currentHand)
@@ -688,9 +694,6 @@ public class Deck : MonoBehaviour
                     text.text = "" + deck.Count;
             }
         }
-
-        if (discardCountText != null && discard != null)
-            discardCountText.text = "" + discard.Count;
     }
 
     // Trả lá về tay khi effect thất bại

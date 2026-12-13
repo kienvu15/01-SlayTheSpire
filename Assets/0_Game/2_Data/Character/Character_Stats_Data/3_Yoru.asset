@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c25acbb36ae87e24d9082b0ef91f76dc, type: 3}
+  m_Name: 3_Yoru
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  playerName: Yoru
+  playerSplashArt: {fileID: 0}
+  lore: 
+  maxHP: 70
+  base_DEF: 0
+  base_SPD: 50
+  startCoin: 99
+  maxMana: 3
+  startMana: 3
+  manaPerTurn: 3
+  maxConditions: 5
+  handSize: 6
+  startDeck: {fileID: 11400000, guid: 0e7f30aba9422584fa580582dec141a5, type: 2}
+  startRelic: {fileID: 11400000, guid: 62c7275117a517e4a8055ac3b30a92ee, type: 2}
+  base_Prefab: {fileID: 3476161769760265376, guid: aada6aca03ff8c648a74b07fc42c5e1a, type: 3}
+  player_Avatar: {fileID: -4865949690127936254, guid: 2c151056355b6d245853e38025637474, type: 3}
+  player_AvatarIcon: {fileID: 2127141682, guid: 2c151056355b6d245853e38025637474, type: 3}
+  local_Scale: {x: 0.9, y: 0.9, z: 0.9}
+  avatar_localScale: {x: 0.8, y: 0.8, z: 0.8}

@@ -83,7 +83,8 @@ public class CardPileViewer : MonoBehaviour
         disCard_Glow.SetActive(!disCard_Glow.activeSelf);
         ShowDiscardPile(pileParent, disCard_Object);
     }
-    // ================= SWITCH PILE =================
+
+    // SWITCH PILE =================
     public void ShowDrawPile(Transform contentParent, GameObject gameObject)
     {
         bool isActive = !gameObject.activeSelf;
@@ -97,7 +98,6 @@ public class CardPileViewer : MonoBehaviour
         currentPile = CardPileType.DrawPile;
         RefreshPanel(contentParent);
     }
-
     public void ShowDiscardPile(Transform contentParent, GameObject gameObject)
     {
         bool isActive = !gameObject.activeSelf;
@@ -112,9 +112,8 @@ public class CardPileViewer : MonoBehaviour
         RefreshPanel(contentParent);
     }
 
-    // ================= SELECT MODE =================
-    public void BeginSelect(CardPileType pile, int count,
-                            System.Action<List<CardInstance>> callback)
+    // SELECT MODE =================
+    public void BeginSelect(CardPileType pile, int count,System.Action<List<CardInstance>> callback)
     {
         selectMode = true;
         onPicked = callback;

@@ -12,6 +12,7 @@ public class PlayerSpawner : MonoBehaviour
     [SerializeField] MidMatch_Manager midMatch_Manager;
     [SerializeField] PlayerSelfCast playerSelfCast;
     [SerializeField] MapUIManager mapUIManager;
+    [SerializeField] Discard discard;
 
     [Header("ToolTest")]
     [SerializeField] CharacterData defaultPlayerData;
@@ -48,14 +49,15 @@ public class PlayerSpawner : MonoBehaviour
         playerRef.stats.shield = data.base_DEF;
         playerRef.stats.spd = data.base_SPD;
 
-        player.transform.parent = this.transform;
         RectTransform rect = player.GetComponent<RectTransform>();
+
+        rect.SetParent(transform, false);
         rect.anchoredPosition = Vector2.zero;
         rect.localScale = data.local_Scale;
-
         #endregion
         #region Initialize_Card
         cardHolder.Initialize(data);
+        discard.UpdateDiscardCount();
         #endregion
         #region Reference_RelicOwner + Initialize_Relic
         relicManager.owner = character;
@@ -73,7 +75,6 @@ public class PlayerSpawner : MonoBehaviour
         #endregion
         #region Init Stats Again
         playerRef.stats.handSize = data.handSize;
-        character.Init_HP_UI();
         character_Info_UI.player = playerRef;
         character_Info_UI.Init_InfoUI(data);
         #endregion

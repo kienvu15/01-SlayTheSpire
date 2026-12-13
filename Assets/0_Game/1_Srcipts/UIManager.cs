@@ -1,22 +1,30 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using DG.Tweening;
+using System;
+using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using DG.Tweening;
-using TMPro;
 
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance;
 
     [Header("PlayerHand_Content")]
-    [SerializeField] private Button bag_Button;
+    [SerializeField] public Button bag_Button;
+    public GameObject endTurn_Parent;
     [SerializeField] public Button endTurn_Button;
-    [SerializeField] public Image endTurn_Button_Glow;
+    public GameObject endTurn_Button_Glow;
+    public GameObject endTurn_Outline_Glow;
     [SerializeField] public GameObject drawPile_Button;
     [SerializeField] public GameObject discardPile_Button;
-    [SerializeField] private Button enterRoom_Button;
-    [SerializeField] private Button backMap_Button;
+    [SerializeField] private GameObject enterRoom_Parent;
+    public Button enterRoomButton;
+    public TextMeshProUGUI enterRoom_Text;
+    public Button backMap_Button;
+    public GameObject mana_Parent;
+    public GameObject Skip_Parent;
+    public Button skip_Button;
+    public GameObject manaParent;
 
     [Header("CardInfo_Help")]
     [SerializeField] private GameObject card_NameT;
@@ -28,52 +36,69 @@ public class UIManager : MonoBehaviour
 
     [Header("Bag Content Panels")]
     public GameObject[] contentPanels;
-    [SerializeField] private Button Inventory_Button;
-    [SerializeField] private Button Map_Button;
-    [SerializeField] private Button Deck_Button;
+    public GameObject[] buttonGlows;
+    public GameObject[] buttonParent;
+    public Button Inventory_Button;
+    public Button Map_Button;
+    public Button Deck_Button;
+    public Button Bagback_Button;
 
     [Header("Context Visual")]
     [SerializeField] private GameObject Map_Visual_GameObject;
-    [SerializeField] private GameObject Bag_Content_Object;
+    [SerializeField] public GameObject Bag_Content_Object;
     [SerializeField] private GameObject Player_Hand;
     [SerializeField] private GameObject Relic_Game_Run;
+
+    [Header("Helper")]
+    public GameObject Embrace;
+    public GameObject dungeon_Master;
+    public GameObject noti_Text;
 
     [Header("Ref")]
     public MidMatch_Manager midMatch_Manager;
     public Animator Transition_Animator;
     public Transform Instaniate_Helper_Transform;
-    public GameObject drawPlie_Object;
-    public GameObject discardPile_Object;
+    public Animator PlayerTurn_Noti;
+    public GameObject slotManager;
+    public GameObject RelicDisplay_Panel;
 
+    [Header("Enter Room Effects")]
+    public GameObject enterRoom_ButtonGlow;
+    public GameObject enterRoom_ButtonOutline;
+    public CanvasGroup glowCanvas;
+    public CanvasGroup outlineCanvas;
+
+    private Tween glowTween;
+    private Tween outlineTween;
+
+    [Header("Loot")]
+    public GameObject lootContentHolder;
+
+    [Header("Scale Icon")]
+    [SerializeField] private Transform goldIcon;
+
+    [Header("Loot")]
+    public GameObject lootParent;
+    public GameObject lootHolder;
+    public GameObject lootPanel;
+    [SerializeField] private GameObject pickMeCardPanel;
+
+    [Header("UI Anim Helper")]
+    public UIAnimHelper discardAnim_Helper;
+    public UIAnimHelper pileDeckAnim_Helper;
+    public UIAnimHelper manaAnim_Helper;
+    public UIAnimHelper playerHand_Anim_Helper;
+    public UIAnimHelper lootAnim_Helper;
 
     /// <summary>
     /// ///
     /// </summary>
-    [Header("UI Panels")]
-    public GameObject battleHolder;
-    public GameObject Bg;
-//    public GameStage_Manager GameStage_Manager;
 
     [Header("Floor")]
     private int floor;
     public TextMeshProUGUI floorCount;
     public GameObject BG;
     public GameObject BattlleUIHolder;
-
-    [Header("UI MapPanel")]
-    public List<GameObject> backMap;
-    public GameObject MapOBB;
-    public GameObject MapStuffs;
-    public GameObject ToolImage;
-    public GameObject blackPanel;
-    [SerializeField] private RectTransform buttonEnterParent;
-    [SerializeField] private PanCamera panCamera;
-    private Vector2 originEnterButtonAnchoredPos;
-    public MapUIManager mapUiManager;
-
-    [Header("Deck")]
-    public GameObject deckUI;
-    public RectTransform deckIcon;
 
     [Header("PileDeck")]
     public GameObject pileDeck;
@@ -85,10 +110,7 @@ public class UIManager : MonoBehaviour
     public Discard discardScript;
     public ParticleSystem discardParticle;
 
-    [Header("Loot")]
-    public GameObject lootHolder;
-    public GameObject lootPanel;
-    [SerializeField] private GameObject pickMeCardPanel;
+
 
     [Header("Shop")]
     public GameObject Shop;
@@ -99,28 +121,19 @@ public class UIManager : MonoBehaviour
     public NewShopSystem newShopSystem;
     public GameObject PlaySelftCast;
 
-    [Header("Event")]
-    public GameObject tutorialCanvas;
-
     [Header("Button")]
     public GameObject HandPlayerBottom;
     public RectTransform endButton;
     public RectTransform manaHolder;
     public RectTransform hand;
-    private Vector2 originalHandPos;
-    private Vector2 originalEndButtonPos;
-    private Vector2 originalManaHolderPos;
 
-    [Header("Scale Icon")]
-    [SerializeField] private Transform goldIcon;
+
+
 
     [Header("Animation Settings")]
     public GameObject flyingCardPrefab;
     public Transform animationLayer;
 
-    [Header("UI Layer")]
-    public Image transitionImage;
-    public event System.Action OnTransitionFilled;
 
     private void Awake()
     {
@@ -138,14 +151,14 @@ public class UIManager : MonoBehaviour
     void Start()
     {
         backMap_Button.onClick.AddListener(BackButton);
-        bag_Button.onClick.AddListener(BagButton_CallBack);
+        //bag_Button.onClick.AddListener(BagButton_CallBack);
         endTurn_Button.onClick.AddListener(()=>FirstTime_Embrace());
-
+        Bagback_Button.onClick.AddListener(() => MapBackButton());
 
         //
-        Inventory_Button.onClick.AddListener(() => ShowContent(0));
+        //Inventory_Button.onClick.AddListener(() => ShowContent(0));
         Map_Button.onClick.AddListener(() => ShowContent(1));
-        Deck_Button.onClick.AddListener(() => ShowContent(2));
+        //Deck_Button.onClick.AddListener(() => ShowContent(2));
 
     }
 
@@ -156,43 +169,53 @@ public class UIManager : MonoBehaviour
         drawPile_Button.SetActive(group1);
         discardPile_Button.SetActive(group1);
 
-        enterRoom_Button.gameObject.SetActive(group2);
+        enterRoom_Parent.SetActive(group2);
         backMap_Button.gameObject.SetActive(group2);
     }
-
     public void EnturnButton_Helper()
     {
         endTurn_Button.onClick.RemoveAllListeners();
         endTurn_Button.GetComponentInChildren<TextMeshProUGUI>().text = "End Turn";
     }
-
     public void Enter_Room_Button_Helper(bool interact)
     {
-        enterRoom_Button.interactable = interact;
-        TextMeshProUGUI buttonText = enterRoom_Button.GetComponentInChildren<TextMeshProUGUI>();
-
-        buttonText.alpha = interact ? 1f : 0.5f;
+        //enterRoomButton.interactable = interact;
+        if (enterRoom_Text != null)
+            enterRoom_Text.alpha = interact ? 1f : 0.5f;
+        bool showEffect = interact &&
+            GameStage.Instance.ui_Phase != UIPhase.OnBattle;
+        FadeObject(enterRoom_ButtonGlow, glowCanvas, ref glowTween, showEffect);
+        FadeObject(enterRoom_ButtonOutline, outlineCanvas, ref outlineTween, showEffect);
     }
-
+    private void FadeObject(GameObject obj, CanvasGroup canvasGroup, ref Tween tween, bool show)
+    {
+        if (obj == null || canvasGroup == null) return;
+        tween?.Kill();
+        if (show)
+        {
+            obj.SetActive(true);
+            tween = canvasGroup.DOFade(1f, 1.3f).SetEase(Ease.OutQuad);
+        }
+        else
+        {
+            if (!obj.activeSelf) return;
+            tween = canvasGroup.DOFade(0f, 0.6f).SetEase(Ease.InSine)
+            .OnComplete(() =>
+            {
+                obj.SetActive(false);
+            });
+        }
+    }
     public void PlayerHand(bool stage)
     {
         Player_Hand.SetActive(stage);
-    }
-
-    //Button Call
-    public void BackButton()
-    {
-        LeftHand_Content(true, false);
-        Enter_Room_Button_Helper(false);
-        Map_Visual_GameObject.SetActive(false);
     }
     #endregion
     #region CardInfo_Help
     public void CardInfo_Help(bool stage)
     {
         card_NameT.SetActive(stage);
-        manaObject.SetActive(stage);
-        manaTextT.SetActive(stage);
+        //manaParent.SetActive(stage);
         default_Disciption.SetActive(stage);
         upgrade_Disciption.SetActive(stage);
     }
@@ -201,6 +224,7 @@ public class UIManager : MonoBehaviour
         card_NameT.GetComponent<TextMeshProUGUI>().text = cardDisplay.card_Name.text;
         manaTextT.GetComponent<TextMeshProUGUI>().text = cardDisplay.mana_ConsumeText.text;
         default_Disciption.GetComponent<TextMeshProUGUI>().text = "Default: " + cardDisplay.descriptionText.text;
+        upgrade_Disciption.GetComponent<TextMeshProUGUI>().text = "Upgrade: " + cardDisplay.descriptionText.text;
     }
     public void Init_CardInfor(CardDisplay cardDisplay, CardData data)
     {
@@ -209,6 +233,14 @@ public class UIManager : MonoBehaviour
         default_Disciption.GetComponent<TextMeshProUGUI>().text = "Default: " + cardDisplay.descriptionText.text;
         upgrade_Disciption.GetComponent<TextMeshProUGUI>().text = "Upgrade: " + cardDisplay.descriptionText.text;
         goldTxt.text = data.goldCost.ToString();
+    }
+    public void Clear_Init_CardInfor()
+    {
+        card_NameT.GetComponent<TextMeshProUGUI>().text = "";
+        manaTextT.GetComponent<TextMeshProUGUI>().text = "";
+        default_Disciption.GetComponent<TextMeshProUGUI>().text = "";
+        upgrade_Disciption.GetComponent<TextMeshProUGUI>().text = "";
+        //manaParent.SetActive(false);
     }
     #endregion
     #region RelicInfo_Help
@@ -248,7 +280,77 @@ public class UIManager : MonoBehaviour
     public void BagButton_CallBack()
     {
         Bag_Content_Object.SetActive(!Bag_Content_Object.activeSelf);
-        //LeftHand_Content(false, false);
+        endTurn_Parent.SetActive(!Bag_Content_Object.activeSelf);
+        endTurn_Button_Glow.SetActive(!Bag_Content_Object.activeSelf);
+        endTurn_Outline_Glow.SetActive(!Bag_Content_Object.activeSelf);
+        slotManager.SetActive(!Bag_Content_Object.activeSelf);
+    }
+
+    // BattleStage
+    public void BagButton_CallBack_BattleStage()
+    {
+        Bag_Content_Object.SetActive(!Bag_Content_Object.activeSelf);
+
+        endTurn_Parent.SetActive(!Bag_Content_Object.activeSelf);
+        drawPile_Button.SetActive(!Bag_Content_Object.activeSelf);
+        manaParent.SetActive(!Bag_Content_Object.activeSelf);
+        discardPile_Button.SetActive(!Bag_Content_Object.activeSelf);
+        Player_Hand.SetActive(!Bag_Content_Object.activeSelf);
+
+        slotManager.SetActive(!Bag_Content_Object.activeSelf);
+        RelicDisplay_Panel.SetActive(!Bag_Content_Object.activeSelf);
+
+        if(Bag_Content_Object.activeSelf == false)
+        {
+            CardInfo_Help(false);
+            RelicDisplay.DeselectCurrent();
+        }
+    }
+    // PickMeCard
+    public void BagButton_CallBack_PickMeCard()
+    {
+        Bag_Content_Object.SetActive(!Bag_Content_Object.activeSelf);
+
+        endTurn_Parent.SetActive(!Bag_Content_Object.activeSelf);
+        skip_Button.gameObject.SetActive(!Bag_Content_Object.activeSelf);
+        CardInfo_Help(!Bag_Content_Object.activeSelf);
+        RandomCardSystem.Instance.DeselectCard();
+
+        if (Bag_Content_Object.activeSelf == false)
+        {
+            CardInfo_Help(false);
+            RelicDisplay.DeselectCurrent();
+        }
+    }
+    public void MapBackButton_PickMeCard() 
+    {
+        Bag_Content_Object.SetActive(false);
+        endTurn_Parent.SetActive(true);
+        endTurn_Button.gameObject.SetActive(true);
+        skip_Button.gameObject.SetActive(true);
+
+        CardInfo_Help(false);
+        RelicDisplay.DeselectCurrent();
+
+        endTurn_Button_Glow.SetActive(true);
+        endTurn_Outline_Glow.SetActive(true);
+
+        //slotManager.SetActive(true);
+    }
+    public void ShowContent_BattleStage(int index)
+    {
+        for (int i = 0; i < contentPanels.Length; i++)
+        {
+            contentPanels[i].SetActive(i == index);
+        }
+        for (int i = 0; i < buttonGlows.Length; i++)
+        {
+            buttonGlows[i].SetActive(i == index);
+        }
+        if (index == 1 || index ==0)
+        {
+            CardInfo_Help(false);
+        }
     }
     public void ShowContent(int index)
     {
@@ -256,11 +358,28 @@ public class UIManager : MonoBehaviour
         {
             contentPanels[i].SetActive(i == index);
         }
+        for (int i = 0; i < buttonGlows.Length; i++)
+        {
+            buttonGlows[i].SetActive(i == index);
+        }
 
-        if(index == 1)
+        if (index == 1)
         {
             LeftHand_Content(false, true);
         }
+
+        if (index == 1)
+        {
+            CardInfo_Help(false);
+        }
+    }
+    public void ShowBagParent()
+    {
+        foreach(var ob in buttonParent)
+        {
+            ob.SetActive(true);
+        }
+        ShowContent(0);
     }
     #endregion
     #region Pile_Helper_Scroll View
@@ -271,7 +390,7 @@ public class UIManager : MonoBehaviour
 
         drawPile_Button.SetActive(group2);
         discardPile_Button.SetActive(group2);
-        enterRoom_Button.gameObject.SetActive(group2);
+        enterRoom_Parent.gameObject.SetActive(group2);
         backMap_Button.gameObject.SetActive(group2);
     }
     public void Context(bool stage, bool stage2)
@@ -296,293 +415,66 @@ public class UIManager : MonoBehaviour
     public void FirstTime_Embrace()
     {
         Bag_Content_Object.SetActive(true);
-        endTurn_Button_Glow.enabled = false;
+        endTurn_Button_Glow.SetActive(false);
+        endTurn_Outline_Glow.SetActive(false);
         LeftHand_Content(false, true);
         Relic_Game_Run.SetActive(false);
+        for (int i = 0; i < buttonGlows.Length; i++)
+        {
+            buttonGlows[i].SetActive(i == 1);
+        }
+
+    }
+    public void MapBackButton() 
+    {
+        Debug.Log("The Box");
+        //PlayerHand(true);
+        Bag_Content_Object.SetActive(false);
+        endTurn_Parent.SetActive(true);
+        endTurn_Button.gameObject.SetActive(true);
+
+        enterRoom_Parent.gameObject.SetActive(false);
+        backMap_Button.gameObject.SetActive(false);
+
+        CardInfo_Help(false);
+        RelicDisplay.DeselectCurrent();
+
+        Relic_Game_Run.SetActive(true);
+        endTurn_Button_Glow.SetActive(true);
+        endTurn_Outline_Glow.SetActive(true);
+
+        slotManager.SetActive(true);
+    }
+    public void MapBackButton_Battle()
+    {
+        Bag_Content_Object.SetActive(false);
+        endTurn_Parent.gameObject.SetActive(true);
+        manaParent.SetActive(true);
+        LeftHand_Content(true, false);
+        CardInfo_Help(false);
+        RelicDisplay.DeselectCurrent();
+        slotManager.SetActive(true);
+        Relic_Game_Run.SetActive(true);
+        Player_Hand.SetActive(true);
+    }
+    public void BackButton()
+    {
+        Bag_Content_Object.SetActive(false);
+        endTurn_Button.gameObject.SetActive(true);
+        enterRoom_Parent.gameObject.SetActive(false);
+        backMap_Button.gameObject.SetActive(false);
+        //LeftHand_Content(true, false);
+        Relic_Game_Run.SetActive(true);
+        endTurn_Button_Glow.SetActive(true);
+        endTurn_Outline_Glow.SetActive(true);
     }
     #endregion
-
-
-
-
-
-    #region MapPanel
-    public void MapIcon()
+    #region Helper
+    public void PlayerTurnNoti()
     {
-        //if (GameStage_Manager.Instance.isOnBattle)
-        //{
-          //  mapUiManager.MapInBattleScene();
-        //}
-        SoundManager.Instance.Play("SelectButton", null, 1);
-
-        deckUI.SetActive(false);
-
-        bool isMapOpening = !backMap[0].activeSelf; 
-
-        foreach (GameObject button in backMap)
-        {
-            button.SetActive(isMapOpening); 
-        }
-
-       // if (GameStage_Manager.Instance.isOnBattle)
-       // {
-           // buttonEnterParent.gameObject.SetActive(false);
-       // }
-       // else
-       // {
-            buttonEnterParent.gameObject.SetActive(isMapOpening);
-
-            if (isMapOpening)
-            {
-                buttonEnterParent.anchoredPosition =
-                    new Vector2(originEnterButtonAnchoredPos.x, buttonEnterParent.anchoredPosition.y);
-            }
-       // }
-
-        if (tutorialCanvas != null)
-        {
-            Destroy(tutorialCanvas);
-            tutorialCanvas = null;
-        }
-    }
-
-    #endregion
-
-    #region DeckButton
-    public void DeckButton()
-    {
-        SoundManager.Instance.Play("SelectButton", null, 1);
-        foreach (GameObject button in backMap)
-        {
-            button.SetActive(false);
-        }
-        deckUI.SetActive(true);
-    }
-    public void BackDeckButton()
-    {
-        SoundManager.Instance.Play("SelectButton", null, 1);
-        foreach (GameObject button in backMap)
-        {
-            button.SetActive(false);
-        }
-        deckUI.SetActive(false);
+        PlayerTurn_Noti.SetTrigger("TurnNoti");
     }
     #endregion
-
-    #region Transition
-    public void FillOverTime()
-    {
-        transitionImage.gameObject.SetActive(true);
-        StartCoroutine(FillCoroutine());
-    }
-
-    private IEnumerator FillCoroutine()
-    {
-        float elapsed = 0f;
-        float duration = 1f;
-        transitionImage.fillAmount = 0f;
-
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            transitionImage.fillAmount = Mathf.Clamp01(elapsed / duration);
-            yield return null;
-        }
-
-        transitionImage.fillAmount = 1f;
-       // if (GameStage_Manager.Instance.isFirstBattle == true)
-       // {
-        //    UIManager.Instance.removeBattleCanvas();
-          //  GameStage_Manager.Instance.isFirstBattle = false;
-      //  }
-        //else if (GameStage_Manager.Instance.isFirstBattle == false )
-            //&& GameSystem.Instance.isBattlePhase == true)
-        //{
-            Destroy(BattlleUIHolder.transform.GetChild(0).gameObject);
-       // }
-            OnTransitionFilled?.Invoke();
-    }
-
-    public void FadeOutOverTime()
-    {
-        hand.anchoredPosition = originalHandPos;
-        endButton.anchoredPosition = originalEndButtonPos;
-        manaHolder.anchoredPosition = originalManaHolderPos;
-        discard.SetActive(true); pileDeck.SetActive(true);
-
-        StartCoroutine(FadeOutCoroutine());
-    }
-
-    private IEnumerator FadeOutCoroutine()
-    {
-        float elapsed = 0f;
-        float duration = 1.5f;
-        Color color = transitionImage.color;
-        float startAlpha = color.a;
-
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsed / duration);
-            color.a = Mathf.Lerp(startAlpha, 0f, t);
-            transitionImage.color = color;
-            yield return null;
-        }
-
-        transitionImage.gameObject.SetActive(false);
-        color.a = 1f;
-        transitionImage.color = color;
-    }
-
-    #endregion
-
-    #region animation deck after battle
-    public void PlayPartical()
-    {
-        pileDeckParticle.Play();
-        discardParticle.Play();
-        StartCoroutine(DestroyAfterAnimation());
-    }
-
-    private IEnumerator DestroyAfterAnimation()
-    {
-        yield return new WaitForSeconds(pileDeckParticle.main.duration);
-        pileDeckParticle.Stop();
-        discardParticle.Stop();
-        pileDeck.SetActive(false);
-        discard.SetActive(false);
-        yield return new WaitForSeconds(0.5f);
-        lootPanel.SetActive(true);
-    }
-
-    public IEnumerator AnimationButtonMoveAfterBattle()
-    {
-        Vector2 endButtonstartPos = endButton.anchoredPosition;
-        Vector2 manaStartPos = manaHolder.anchoredPosition;
-
-        Vector2 endButtontargetPos = endButtonstartPos + new Vector2(1153f, 0f);
-        Vector2 manaTargetPos = manaStartPos + new Vector2(-355f, 0f);
-
-        float duration = 0.5f;
-        float elapsed = 0f;
-
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            float t = elapsed / duration;
-            endButton.anchoredPosition = Vector2.Lerp(endButtonstartPos, endButtontargetPos, t);
-            manaHolder.anchoredPosition = Vector2.Lerp(manaStartPos, manaTargetPos, t);
-
-            yield return null;
-        }
-        endButton.anchoredPosition = endButtontargetPos;
-    }
-
-    public IEnumerator MoveHandToBottom()
-    {
-        Vector2 handStartPos = hand.anchoredPosition;
-        Vector2 handTargetPos = handStartPos + new Vector2(0f, -360f);
-
-        float duration = 0.5f;
-        float elapsed = 0f;
-
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            float t = elapsed / duration;
-            hand.anchoredPosition = Vector2.Lerp(handStartPos, handTargetPos, t);
-
-            yield return null;
-        }
-        hand.anchoredPosition = handTargetPos;
-    }
-
-    #endregion
-
-    #region loot
-    public void DeactivePickMeCardPanel()
-    {
-        SoundManager.Instance.Play("SelectButton");
-        lootPanel.SetActive(false);
-        MapOBB.SetActive(true);
-        foreach(var obj in backMap)
-        {
-            obj.gameObject.SetActive(true);
-        }
-    }
-    public void DeactiveLootPanel()
-    {
-        if (lootPanel != null)
-        {
-            lootPanel.SetActive(false);
-        }
-    }
-
-    public void CheckAndCloseLootPanel(Transform holder)
-    {
-        StartCoroutine(CheckAndCloseLootPanelCoroutine(holder));
-    }
-
-    private IEnumerator CheckAndCloseLootPanelCoroutine(Transform holder)
-    {
-        yield return null;
-
-        if (holder != null && holder.childCount <= 0)
-        {
-            Debug.Log("Card loot finished. Loot panel closed.");
-            DeactiveLootPanel();
-        }
-    }
-
-    #endregion
-
-    #region aniamtion pick me card
-    public void ActivePickMeCardPanel()
-    {
-        pickMeCardPanel.SetActive(true);
-    }
-    public void AnimateCardFly(
-    RectTransform startCard,
-    RectTransform targetRect,
-    System.Action onComplete = null)
-    {
-        if (startCard == null || targetRect == null) return;
-
-        RectTransform cardRect = startCard;
-
-        Vector3 startWorldPos = cardRect.position;
-        Vector3 targetWorldPos = targetRect.position;
-
-        // Đưa card lên Canvas animation
-        cardRect.SetParent(animationLayer, true);
-        cardRect.SetAsLastSibling();
-
-        cardRect.position = startWorldPos;
-
-        cardRect.DOKill();
-
-        Sequence seq = DOTween.Sequence();
-
-        // Bay đến Deck
-        seq.Join(
-            cardRect.DOMove(targetWorldPos, 0.8f)
-                .SetEase(Ease.InBack)
-        );
-
-        // Thu nhỏ dần
-        seq.Join(
-            cardRect.DOScale(Vector3.zero, 0.8f)
-                .SetEase(Ease.InBack)
-        );
-
-        seq.OnComplete(() =>
-        {
-            Destroy(cardRect.gameObject);
-            onComplete?.Invoke();
-        });
-    }
-    #endregion
-
     #region aniamtion gold collect
     public void AnimationGold()
     {
@@ -596,54 +488,111 @@ public class UIManager : MonoBehaviour
             });
     }
     #endregion
-
-    #region Shop
-
-    public void SkipShop()
+    #region aniamtion pick me card
+    public void ActivePickMeCardPanel()
     {
-        for(int i = 0; i< backMap.Count; i++)
+        endTurn_Button.onClick.RemoveAllListeners();
+        endTurn_Button.GetComponentInChildren<TextMeshProUGUI>().text = "Select";
+        endTurn_Button.interactable = false;
+        endTurn_Button.GetComponentInChildren<TextMeshProUGUI>().alpha = 0.5f;
+
+        pickMeCardPanel.SetActive(true);
+        Skip_Parent.SetActive(true);
+
+        endTurn_Parent.SetActive(true);
+        endTurn_Button.gameObject.SetActive(true);
+    }
+
+    public void SelectButton_Helper()
+    {
+        endTurn_Button.interactable = true;
+        endTurn_Button.GetComponentInChildren<TextMeshProUGUI>().alpha = 1f;
+    }
+
+    public void AnimateCardFly(RectTransform startCard,RectTransform targetRect,System.Action onComplete = null)
+    {
+        if (startCard == null || targetRect == null) return;
+        RectTransform cardRect = startCard;
+        Vector3 startWorldPos = cardRect.position;
+        Vector3 targetWorldPos = targetRect.position;
+        // Đưa card lên Canvas animation
+        cardRect.SetParent(animationLayer, true);
+        cardRect.SetAsLastSibling();
+        cardRect.position = startWorldPos;
+        cardRect.DOKill();
+        Sequence seq = DOTween.Sequence();
+        // Bay đến Deck
+        seq.Join(
+            cardRect.DOMove(targetWorldPos, 0.8f)
+                .SetEase(Ease.InBack)
+        );
+        // Thu nhỏ dần
+        seq.Join(
+            cardRect.DOScale(Vector3.zero, 0.8f)
+                .SetEase(Ease.InBack)
+        );
+        seq.OnComplete(() =>
         {
-            backMap[i].SetActive(true);
+            Destroy(cardRect.gameObject);
+            onComplete?.Invoke();
+        });
+    }
+    public void DeActivePickMeCard()
+    {
+        Skip_Parent.SetActive(false);
+        pickMeCardPanel.SetActive(false);
+        CardInfo_Help(false);
+    }
+    #endregion
+    #region loot
+    public IEnumerator DeactiveLootPanel()
+    {
+        if (lootPanel != null)
+        {
+            lootPanel.SetActive(false);
+            lootParent.SetActive(false);
+        }
+        endTurn_Button.onClick.RemoveAllListeners();
+        endTurn_Button.GetComponentInChildren<TextMeshProUGUI>().text = "Embrace";
+
+
+        endTurn_Button_Glow.SetActive(true);
+        endTurn_Outline_Glow.SetActive(true);
+
+        endTurn_Button_Glow.GetComponent<CanvasGroup>().alpha = 1f;
+        endTurn_Outline_Glow.GetComponent<CanvasGroup>().alpha = 1f;
+
+        GameStage.Instance.ui_Phase = UIPhase.None;
+        yield return new WaitForSeconds(1f);
+        endTurn_Button.onClick.AddListener(() => ContinueMap());
+    }
+
+    public void ContinueMap()
+    {
+        endTurn_Button_Glow.SetActive(false);
+        endTurn_Outline_Glow.SetActive(false);
+
+        Bag_Content_Object.SetActive(true);
+        ShowContent(1);
+    }
+
+    public void CheckAndCloseLootPanel(Transform holder)
+    {
+        StartCoroutine(CheckAndCloseLootPanelCoroutine(holder));
+    }
+    private IEnumerator CheckAndCloseLootPanelCoroutine(Transform holder)
+    {
+        yield return null;
+
+        if (holder != null && holder.childCount <= 0)
+        {
+            Debug.Log("Card loot finished. Loot panel closed.");
+            StartCoroutine(DeactiveLootPanel());
         }
     }
-
-    public void EnterShop()
-    {
-        PlaySelftCast.SetActive(true);
-        Shop.SetActive(true);
-    }
-
-    public void LevaveShop()
-    {
-        newShopSystem.DeselectCurrentCard();
-
-       
-
-    }
+    #endregion
 
     
-
-
-
-    public void RemoveCardService()
-    {
-        LevaveShop();
-        removeService.SetActive(true);
-    }
-
-    public void LeaveRemoveService()
-    {
-        removeService.SetActive(false);
-    }
-
-    #endregion
-
-    #region BattleBg
-    public void removeBattleCanvas()
-    {
-        BG.SetActive(false);
-    }
-    #endregion
 
     #region Floor
     public void CrawlerFloor()
@@ -651,9 +600,5 @@ public class UIManager : MonoBehaviour
         floor++;
         floorCount.text = floor + "th Floor";
     }
-    #endregion
-
-    #region RestEvent
-
     #endregion
 }

@@ -19,14 +19,12 @@ public class MapGenerator : MonoBehaviour
 
     [Header("Prefabs & Palette")]
     public GameObject roomPrefab;
-    //public RoomPalette palette;
     public GameObject connectionPrefab;
 
     [Header("UI References")]
     [SerializeField] private RectTransform mapViewport;
     [SerializeField] private RectTransform mapContent;
     [SerializeField] private ScrollRect scrollRect;
-    //[SerializeField] private Slider mapSlider;
 
     private List<List<Room>> rows = new List<List<Room>>();
     private Room bossRoom;
@@ -41,18 +39,12 @@ public class MapGenerator : MonoBehaviour
     {
         if (scrollRect != null)
             scrollRect.onValueChanged.AddListener(OnScrollChanged);
-
-        //if (mapSlider != null)
-            //mapSlider.onValueChanged.AddListener(OnSliderChanged);
     }
 
     private void OnDisable()
     {
         if (scrollRect != null)
             scrollRect.onValueChanged.RemoveListener(OnScrollChanged);
-
-        //if (mapSlider != null)
-            //mapSlider.onValueChanged.RemoveListener(OnSliderChanged);
     }
 
     private void Start()
@@ -105,13 +97,13 @@ public class MapGenerator : MonoBehaviour
         // START ROOM
         var startRoom = CreateRoomAt(0, RoomType.Start);
 
-        var startUI = startRoom.GetComponentInChildren<RoomUI>();
+        //var startUI = startRoom.GetComponentInChildren<RoomUI>();
 
-        if (startUI != null)
-        {
-            startUI.isStartRoom = true;
+        //if (startUI != null)
+        //{
+            //startUI.isStartRoom = true;
             //startUI.SetAsVisited();
-        }
+        //}
 
         rows.Add(new List<Room> { startRoom });
 
@@ -120,8 +112,8 @@ public class MapGenerator : MonoBehaviour
             PlayerMapController.Instance.currentRoom = startRoom;
         }
 
-        if (MapUIManager.Instance != null)
-            MapUIManager.Instance.UpdateRoomHighlights();
+        //if (MapUIManager.Instance != null)
+          //  MapUIManager.Instance.UpdateRoomHighlights();
 
         // NORMAL ROWS
         for (int r = 1; r < height - 1; r++)
@@ -155,13 +147,6 @@ public class MapGenerator : MonoBehaviour
         // DRAW CONNECTIONS
         DrawAllConnections();
 
-        if (MapUIManager.Instance != null)
-        {
-            MapUIManager.Instance.StartCoroutine(
-                MapUIManager.Instance.UpdateHighlightsNextFrame()
-            );
-        }
-
         // Refresh scroll position
         Canvas.ForceUpdateCanvases();
 
@@ -169,10 +154,7 @@ public class MapGenerator : MonoBehaviour
         UpdateSlider(0f);
     }
 
-    // =====================================
     // ROOM GENERATION
-    // =====================================
-
     private List<Room> CreateRow(int rowIndex, int count, bool allowRandom)
     {
         var list = new List<Room>();
@@ -227,10 +209,7 @@ public class MapGenerator : MonoBehaviour
         return CreateRoom(position, type, gridPosition);
     }
 
-    private Room CreateRoom(
-        Vector2 position,
-        RoomType type,
-        Vector2Int gridPosition)
+    private Room CreateRoom(Vector2 position,RoomType type,Vector2Int gridPosition)
     {
         GameObject go = Instantiate(roomPrefab, mapContent);
 
@@ -287,9 +266,7 @@ public class MapGenerator : MonoBehaviour
     }
 
     // CONNECTION LOGIC
-    private void EnsureConnectionsBetween(
-        List<Room> prevRow,
-        List<Room> currentRow)
+    private void EnsureConnectionsBetween(List<Room> prevRow,List<Room> currentRow)
     {
         foreach (var curr in currentRow)
         {

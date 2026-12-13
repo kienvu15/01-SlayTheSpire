@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 6743818072479443146}
   - component: {fileID: 6205405062629806799}
   - component: {fileID: 3917607231052444796}
-  - component: {fileID: 1612820011598063848}
   - component: {fileID: 1586136397190781763}
+  - component: {fileID: 1612820011598063848}
   m_Layer: 5
   m_Name: PopUpDamage-Text (TMP)
   m_TagString: Untagged
@@ -70,7 +70,7 @@ MonoBehaviour:
   m_text: 7
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fa92ff4f0f20ae648a575469cff6e17d, type: 2}
-  m_sharedMaterial: {fileID: -5037611459980742648, guid: fa92ff4f0f20ae648a575469cff6e17d, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: e75de88b3a4a6e44d96c6472f4dc7ad3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -139,6 +139,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!225 &1586136397190781763
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8992193514768795557}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!114 &1612820011598063848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -152,17 +164,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamagePopup
   textMesh: {fileID: 3917607231052444796}
-  moveSpeed: 3.5
-  lifeTime: 0.5
---- !u!225 &1586136397190781763
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8992193514768795557}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
+  impactScale: 1.6
+  impactDuration: 0.12
+  minBurstDistance: 50
+  maxBurstDistance: 120
+  minAngle: 0
+  maxAngle: 360
+  burstTime: 0.2
+  floatDistance: 25
+  floatTime: 0.7
+  swayAmount: 6
+  fadeDelay: 0.15

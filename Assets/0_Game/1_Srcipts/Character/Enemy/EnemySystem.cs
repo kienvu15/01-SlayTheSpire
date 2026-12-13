@@ -12,6 +12,17 @@ public class EnemySystem : MonoBehaviour
         RefreshEnemies();
     }
 
+    public void SetAllEnemyIntentAction(bool value)
+    {
+        RefreshEnemies();
+
+        foreach (var enemy in enemies)
+        {
+            if (enemy != null)
+                enemy.SetIntentAction(value);
+        }
+    }
+
     public void RefreshEnemies()
     {
         enemies.Clear();
@@ -24,31 +35,6 @@ public class EnemySystem : MonoBehaviour
         }
     }
 
-    public IEnumerator OnPlayerEndTurn(Player player)
-    {
-        yield return StartCoroutine(EnemyTurn(player));
-    }
-
-    public IEnumerator EnemyTurn(Player player)
-    {
-        Debug.Log("[EnemySystem] Enemy turn start");
-
-        Spot[] slots = SlotManager.Instance.GetAllSlots();
-
-        for (int i = 0; i < slots.Length; i++)
-        {
-            Spot slot = slots[i];
-            if (slot.isOccupied && slot.occupant != null)
-            {
-                EnemyView enemy = slot.occupant;
-                enemy.PerformAction(player);
-                yield return new WaitForSeconds(0.8f);
-            }
-        }
-
-        Debug.Log("[EnemySystem] Enemy turn end");
-    }
-
     public void OnEnemyDied(EnemyView enemy)
     {
         if (enemy.currentSlot != null)
@@ -58,6 +44,10 @@ public class EnemySystem : MonoBehaviour
         }
 
         enemies.Remove(enemy);
+        bool isLastEnemy = enemies.TrueForAll(e => e == null || e.stats.currentHP <= 0);
+        if (RelicManager.Instance != null)
+            RelicManager.Instance.ApplyOnEnemyKilled(enemy, isLastEnemy);
+
         StartCoroutine(CheckWaveClear());
     }
 

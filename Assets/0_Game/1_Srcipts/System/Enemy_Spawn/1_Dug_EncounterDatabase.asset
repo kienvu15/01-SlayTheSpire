@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MapEncounterDatabase
   firstEncounters:
   - {fileID: 11400000, guid: a9eae7288468e0a40925dfef2320c3cd, type: 2}
+  - {fileID: 11400000, guid: a9eae7288468e0a40925dfef2320c3cd, type: 2}
+  - {fileID: 11400000, guid: a9eae7288468e0a40925dfef2320c3cd, type: 2}
   remainingEncounters: []

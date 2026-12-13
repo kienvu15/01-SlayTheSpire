@@ -20,7 +20,6 @@ public class RelicDisplay : MonoBehaviour
 
     private Relic relicData;
     private RelicInstance relicInstance;
-    private static bool firstTimeClick = false;
     private static RelicDisplay currentSelected;
     [HideInInspector] public NewShopSystem shopSystem;
     public Relic RelicData => relicData;
@@ -71,18 +70,22 @@ public class RelicDisplay : MonoBehaviour
         }
         currentSelected = this;
         selected_Sprite.SetActive(true);
-        //if(firstTimeClick == false)
-        //{
-            firstTimeClick = true;
-            UIManager.Instance.RelicInfo_Help(true);
-        //}
+        UIManager.Instance.RelicInfo_Help(true);
         UIManager.Instance.Init_RelicInfor(relicInstance);
     }
     public void Deselect()
     {
         selected_Sprite.SetActive(false);
     }
+    public static void DeselectCurrent()
+    {
+        if (currentSelected == null) return;
 
+        currentSelected.Deselect();
+        currentSelected = null;
+
+        UIManager.Instance.RelicInfo_Help(false);
+    }
     public void SetSoldOut()
     {
         soldOut.SetActive(true);
@@ -92,7 +95,5 @@ public class RelicDisplay : MonoBehaviour
         iconImage.color = color;
         relic_Button.onClick.RemoveAllListeners();
     }
-
-
 
 }

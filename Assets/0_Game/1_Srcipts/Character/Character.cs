@@ -23,12 +23,14 @@ public class Character : MonoBehaviour
     public Slider shieldBar;
     public Slider hpChipBar;
     public Image cardDropHelper;
+    public Transform targetHelper;
 
     [Header("HP Chip Effect")]
     [SerializeField] private float chipDelay = 0.5f;
     [SerializeField] private float chipSpeed = 0.5f;     
 
     [Header("Conditions")]
+    public ConditionVFXHelper VFX;
     public int maxConditions;
     public ConditionPanelUI conditionPanelUI;
     private List<Condition> activeConditions = new List<Condition>();
@@ -47,6 +49,9 @@ public class Character : MonoBehaviour
 
     //Helper
     private Coroutine chipCoroutine;
+    public bool HasAnyCondition => activeConditions.Count > 0;
+    public bool HasCondition(ConditionType type) => activeConditions.Exists(c => c.type == type);
+    public int ConditionCount => activeConditions.Count;
 
     protected virtual void Start(){  }
     public void Init_HP_UI()
@@ -176,6 +181,10 @@ public class Character : MonoBehaviour
 
             stats.currentHP -= dmg;
             stats.currentHP = Mathf.Max(stats.currentHP, 0);
+
+            // Relic: cứu khỏi cái chết
+            if (stats.currentHP <= 0 && relicManager != null)
+                relicManager.TryPreventDeath(this);
         }
         UpdateUI();
     }
@@ -202,6 +211,8 @@ public class Character : MonoBehaviour
     public virtual void AddShield(int amount, CardType vfxType = CardType.Special)
     {
         SoundManager.Instance.Play("ShieldActivate");
+        if (relicManager != null)
+            relicManager.ApplyOnAddShield(this, ref amount);
         // ===== Multiplier từ Conditions =====
         float multiplier = 1f;
         foreach (var cond in activeConditions)
@@ -213,6 +224,7 @@ public class Character : MonoBehaviour
             stats.shield += finalShield;
             //Debug.Log($"[AddShield] {name} gained {finalShield} shield (base {amount}, multiplier {multiplier})");
             UpdateUI();
+            UpdateShieldUI();
             //PlayImpact(this, vfxType, ImpactEffectKind.Shield);
         }
     }
@@ -239,16 +251,23 @@ public class Character : MonoBehaviour
     // Deal damage with all checks (miss, dodge, crit, conditions, skills...)
     public bool DealDamage(Character target, int baseDamage, ImpactProfile impactProfile = null)
     {
-        SoundManager.Instance.Play("Slash");  
         // ===== Check attacker miss =====
         float selfMissChance = 0f;
         foreach (var cond in activeConditions)
-            selfMissChance = Mathf.Max(selfMissChance, cond.GetAttackerMissChance());
+        {
+            float chance = cond.GetAttackerMissChance();
+
+            // Relic: chỉnh tỷ lệ miss của từng condition
+            if (relicManager != null)
+                chance = relicManager.ApplyOnCalculateMissChance(this, cond.type, chance);
+
+            selfMissChance = Mathf.Max(selfMissChance, chance);
+        }
 
         if (selfMissChance > 0f && Random.value < selfMissChance)
         {
-            Debug.Log($"[DealDamage] {name} missed due to self condition!");
-            DamagePopupManager.Instance.ShowPopup(target.transform.position, 0, true);
+            //Debug.Log($"[DealDamage] {name} missed due to self condition!");
+            DamagePopupManager.Instance.ShowPopup(target.GetDamagePopupPosition(), 0, true);
             // Impact VFX cho Miss
             PlayImpact(target, impactProfile, ImpactEffectKind.Miss);
             return false;
@@ -265,6 +284,7 @@ public class Character : MonoBehaviour
 
                 // Impact VFX cho Dodge
                 PlayImpact(target, impactProfile, ImpactEffectKind.Dodge);
+                target.NotifyDodged(this);
                 return false;
             }
         }
@@ -274,7 +294,12 @@ public class Character : MonoBehaviour
         foreach (var cond in activeConditions)
             multiplier *= cond.Get_Damage_Deal_Multiplier();
 
-        int dmg = Mathf.RoundToInt(baseDamage * multiplier);
+        // ===== Flat bonus từ Skills (Strength) =====
+        int flatBonus = 0;
+        foreach (var skill in activeSkills)
+            flatBonus += skill.GetDamageBonus();
+
+        int dmg = Mathf.RoundToInt((baseDamage + flatBonus) * multiplier);
 
         // Relic BEFORE
         if (relicManager != null)
@@ -295,29 +320,45 @@ public class Character : MonoBehaviour
         if (isCrit)
             dmg = Mathf.RoundToInt(dmg * stats.critDamage);
 
+        if (target.relicManager != null)
+            target.relicManager.ApplyOnBeforeTakeDamage(target, this, dmg);
+        if (stats.currentHP <= 0)
+            return false;
+
         // ===== Apply damage =====
+        int shieldBefore = target.stats.shield;
         int beforeHP = target.stats.currentHP;
         target.TakeDamage(dmg);
         int afterHP = target.stats.currentHP;
 
         bool isDead = target.stats.currentHP <= 0;
-
         bool hitArmor = !isDead && ((afterHP - beforeHP) != -dmg);
 
         // Relic AFTER
         if (relicManager != null)
             relicManager.ApplyOnAfterDealDamage(this, target, dmg);
-        ImpactEffectKind finalImpact =
-            GetImpactForHit(
-                isMiss: false,
-                isDodge: false,
-                isCrit: isCrit,
-                hitArmor: hitArmor 
-            );
+        if (isCrit && relicManager != null)
+            relicManager.ApplyOnCriticalHit(this, target, dmg);
+        // Relic của NGƯỜI BỊ ĐÁNH (target)
+        if (target.relicManager != null)
+            target.relicManager.ApplyOnAfterTakeDamage(target, this, dmg);
+        foreach (var skill in target.activeSkills.ToArray())
+            skill.OnTakeHit(target, this, dmg);
+        if (afterHP < beforeHP)
+            target.ConsumeStoneSkinOnHpLoss();
+
+        ImpactEffectKind finalImpact =GetImpactForHit(isMiss: false,isDodge: false,isCrit: isCrit,hitArmor: hitArmor );
         PlayImpact(target, impactProfile, finalImpact);
 
         // ===== Damage popup =====
-        DamagePopupManager.Instance.ShowPopup(target.transform.position, dmg, isCrit);
+        DamagePopupManager.Instance.ShowPopup(target.GetDamagePopupPosition(), dmg, isCrit);
+
+        // Skill đánh trúng thẳng HP (Lacerate...)
+        if (!isDead && shieldBefore <= 0 && afterHP < beforeHP)
+        {
+            foreach (var skill in activeSkills.ToArray())
+                skill.OnDirectHpHit(this, target);
+        }
 
         // ===== Skills hook =====
         foreach (var skill in activeSkills.ToArray())
@@ -338,9 +379,39 @@ public class Character : MonoBehaviour
 
         return true;
     }
-
     public void AddCondition(Condition newCondition, bool isFromPlayer, CardType vfxType = CardType.Special)
     {
+        if (relicManager != null && relicManager.IsConditionBlocked(this, newCondition.type))
+        {
+            Debug.Log($"[Condition] {name} is immune to {newCondition.type} (relic)");
+            return;
+        }
+        bool isSelfApplied = isFromPlayer == (this is Player);
+        if (!isSelfApplied)
+        {
+            foreach (var skill in activeSkills)
+            {
+                if (skill.TryBlockCondition())
+                {
+                    Debug.Log($"[Condition] {name} resisted {newCondition.type} ({skill.stacks} stacks left)");
+
+                    if (skill.stacks <= 0)
+                    {
+                        skillPanelUI?.RemoveSkill(skill.type);
+                        activeSkills.Remove(skill);
+                    }
+                    else
+                    {
+                        skillPanelUI?.UpdateStacks(skill.type, skill.stacks);
+                    }
+                    return;
+                }
+            }
+        }
+        newCondition = newCondition.Clone();
+
+        if (relicManager != null)
+            relicManager.ApplyOnBeforeAddCondition(this, newCondition);
         // Không thể replace nếu có Immunity
         foreach (var cond in activeConditions)
         {
@@ -350,9 +421,7 @@ public class Character : MonoBehaviour
                 return;
             }
         }
-
         Condition existing = activeConditions.Find(c => c.type == newCondition.type);
-
         if (existing != null)
         {
             existing.duration += newCondition.duration;
@@ -367,22 +436,16 @@ public class Character : MonoBehaviour
                 activeConditions.RemoveAt(0);
                 Debug.Log($"[Condition] Removed {removed.type}");
             }
-
             Condition clone = newCondition.Clone();
-
             // 🟢 Gán owner chi tiết
             if (isFromPlayer)
                 clone.owner = (this is Player) ? ConditionOwner.PlayerOnSelf : ConditionOwner.Player;
             else
                 clone.owner = (this is EnemyView) ? ConditionOwner.EnemyOnSelf : ConditionOwner.Enemy;
-
             activeConditions.Add(clone);
-            //PlayImpact(this, vfxType, ImpactEffectKind.Dodge);
-            // AttackImpactManager.Instance.ShowConditionImpact(transform, vfxType);
-
             Debug.Log($"[Condition] Added {clone.type} ({clone.duration} turns) from {clone.owner}");
         }
-
+        VFX.Play(this, newCondition.type);
         if (conditionPanelUI != null)
             conditionPanelUI.UpdateConditions(activeConditions);
     }
@@ -479,14 +542,15 @@ public class Character : MonoBehaviour
 
         if (existing != null)
         {
-            existing.stacks += newSkill.stacks;
+            existing.stacks = Mathf.Min(existing.stacks + newSkill.stacks, existing.MaxStacks);
             existing.value = Mathf.Max(existing.value, newSkill.value);
         }
         else
         {
             Skill clone = newSkill.Clone();
+            clone.stacks = Mathf.Min(clone.stacks, clone.MaxStacks);
             activeSkills.Add(clone);
-            Debug.Log($"[Skill] Added {newSkill.type} ({newSkill.stacks} stacks)");
+            Debug.Log($"[Skill] Added {newSkill.type} ({clone.stacks} stacks)");
         }
 
         if (skillPanelUI != null)
@@ -513,30 +577,105 @@ public class Character : MonoBehaviour
             }
         }
     }
+    // gain shield = số stack StoneSkin
+    public void TriggerEndTurnSkills()
+    {
+        int shield = 0;
+        foreach (var skill in activeSkills)
+            shield += skill.GetEndTurnShield();
+
+        if (shield > 0)
+            AddShield(shield);
+    }
+    // Gọi khi chủ skill né thành công 1 đòn
+    public void NotifyDodged(Character attacker)
+    {
+        foreach (var skill in activeSkills.ToArray())
+            skill.OnDodge(this, attacker);
+    }
+
+    // Gọi ở đầu lượt mới của chủ skill: trừ 1 stack các skill theo lượt
+    public void TickTurnSkills()
+    {
+        for (int i = activeSkills.Count - 1; i >= 0; i--)
+        {
+            var skill = activeSkills[i];
+            if (!skill.OnNewTurn()) continue;
+
+            if (skill.stacks <= 0)
+            {
+                skillPanelUI?.RemoveSkill(skill.type);
+                activeSkills.RemoveAt(i);
+            }
+            else
+            {
+                skillPanelUI?.UpdateStacks(skill.type, skill.stacks);
+            }
+        }
+    }
+    // Gọi sau khi chủ skill chơi xong 1 lá bài: gây damage cho toàn bộ enemy còn sống
+    public void TriggerOnCardPlayedSkills(List<EnemyView> enemies)
+    {
+        if (enemies == null) return;
+
+        int dmg = 0;
+        foreach (var skill in activeSkills)
+            dmg += skill.GetCardPlayedDamage();
+
+        if (dmg <= 0) return;
+
+        foreach (var e in enemies.ToArray())
+        {
+            if (e == null || e.stats.currentHP <= 0) continue;
+
+            DealRawDamage(e, dmg);
+            DamagePopupManager.Instance.ShowPopup(e.GetDamagePopupPosition(), dmg, false);
+        }
+    }
+    // Gọi khi bị đánh trúng và mất HP: trừ 1 stack StoneSkin
+    private void ConsumeStoneSkinOnHpLoss()
+    {
+        for (int i = activeSkills.Count - 1; i >= 0; i--)
+        {
+            var skill = activeSkills[i];
+            if (!skill.OnHpLostFromHit()) continue;
+
+            if (skill.stacks <= 0)
+            {
+                skillPanelUI?.RemoveSkill(skill.type);
+                activeSkills.RemoveAt(i);
+            }
+            else
+            {
+                skillPanelUI?.UpdateStacks(skill.type, skill.stacks);
+            }
+        }
+    }
 
     // IMPACT CALL
-    private void PlayImpact(
-        Character target,
-        ImpactProfile profile,
-        ImpactEffectKind effect)
+    private void PlayImpact(Character target, ImpactProfile profile,ImpactEffectKind effect)
     {
         if (NewAttackImpactManager.Instance == null)
             return;
 
-        NewAttackImpactManager.Instance.PlayImpact(
-            profile,
-            effect,
+        NewAttackImpactManager.Instance.PlayImpact(profile, effect,
             transform,
-            target != null ? target.transform : null,
-            target != null ? target.transform.position : transform.position
+            target != null ? target.targetHelper : null,
+            target != null ? target.targetHelper.position : transform.position
         );
     }
 
+    // Helper
+    public Vector3 GetDamagePopupPosition()
+    {
+        return targetHelper != null
+            ? targetHelper.position
+            : transform.position;
+    }
 
     // RANDOM MINI SYSTEM
     private bool RollMiss() => Random.value < 0.05f;
     private bool RollDodge() => Random.value < 0.05f;
-
     private bool RollCrit(ref int dmg)
     {
         if (Random.value < 0.1f)

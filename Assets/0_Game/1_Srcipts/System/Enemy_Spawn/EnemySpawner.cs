@@ -1,5 +1,4 @@
-﻿
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
@@ -12,7 +11,9 @@ public class EnemySpawner : MonoBehaviour
     public GameObject baseEnemyPrefab;
 
     private EncounterData currentEncounter;
-    private int currentWaveIndex;
+    public int currentWaveIndex;
+
+    public EncounterData CurrentEncounter => currentEncounter;
 
     private void Start()
     {
@@ -23,13 +24,7 @@ public class EnemySpawner : MonoBehaviour
             ? MapUIManager.Instance.battleRoomCount
             : 1;
 
-        currentEncounter = encounterDatabase.GetEncounter(battleCount);
-        currentWaveIndex = 0;
-
-        if (currentEncounter != null)
-            SpawnWave(currentWaveIndex);
-        else
-            Debug.LogError("[EnemySpawner] No valid Encounter!");
+        StartNewEncounter(battleCount);
     }
 
     public void SpawnWave(int waveIndex)
@@ -107,26 +102,41 @@ public class EnemySpawner : MonoBehaviour
 
     public void NextWave()
     {
+        Debug.Log("Chacek next wave");
         if (currentEncounter == null)
             return;
-
         currentWaveIndex++;
-
         if (currentWaveIndex >= currentEncounter.waves.Length)
         {
             EndBattle();
+            Debug.Log("[EnemySpawner] All waves cleared!");
             return;
         }
-
         SpawnWave(currentWaveIndex);
     }
 
+    private bool battleEnded;
     private void EndBattle()
     {
-        UIManager.Instance.StartCoroutine(
-            UIManager.Instance.AnimationButtonMoveAfterBattle()
-        );
+        if (battleEnded)
+            return;
+        battleEnded = true;
 
-        MapUIManager.Instance?.HideBattleCanvas();
+        if (RelicManager.Instance != null)
+            RelicManager.Instance.ApplyOnBattleEnd();
+
+        GameStage.Instance.SetStage(GamePhase.Victory);
+        GameStage.Instance.ui_Phase = UIPhase.AfterBattle;
     }
+
+    public void StartNewEncounter(int battleCount)
+    {
+        currentEncounter = encounterDatabase.GetEncounter(battleCount);
+        currentWaveIndex = 0;
+        battleEnded = false;
+
+        if (currentEncounter == null)
+            Debug.LogWarning($"[EnemySpawner] No encounter for battleCount {battleCount}");
+    }
+
 }

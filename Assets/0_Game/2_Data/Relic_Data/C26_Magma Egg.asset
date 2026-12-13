@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76f25a9f64947ae4192f3f3f5b303583, type: 3}
+  m_Name: C26_Magma Egg
+  m_EditorClassIdentifier: Assembly-CSharp::EveryNthHitRelic
+  relicName: Magma Egg
+  icon: {fileID: -659650838077128641, guid: 1287e9634f2ea8e4d9f101a02561deb0, type: 3}
+  rarity: 0
+  defaultDescription: Every 10th attack you play, it deal double damage.
+  upgradeDescription: 
+  loreDescription: 
+  canSell: 1
+  canUpgrade: 0
+  gold_Buy: 150
+  gold_Sell: 44
+  maxLevel: 0
+  upgradeCost: 0
+  hitsRequired: 10
+  defaultMultiplier: 2

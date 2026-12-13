@@ -13,8 +13,6 @@ public class SkillPanelUI : MonoBehaviour
     // lưu các icon UI theo type để update stack
     private readonly Dictionary<SkillType, SkillIconUI> activeIcons = new();
 
-
-
     // ------------------------
     // Thêm skill / hiển thị mới
     // ------------------------

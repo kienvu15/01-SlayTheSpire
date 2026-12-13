@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Damage_M_Effect
   m_EditorClassIdentifier: Assembly-CSharp::DamageEffect
   damage: 0
-  vfxType: 0
+  impactProfile: {fileID: 11400000, guid: 20a5981cef014d34bbdafbeaa43505c1, type: 2}
   bonusSource: {fileID: 0}
   bonusPerUnit: 0

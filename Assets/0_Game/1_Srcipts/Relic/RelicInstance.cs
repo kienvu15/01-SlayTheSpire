@@ -5,6 +5,7 @@ public class RelicInstance
 {
     public Relic relicData;
     public int level = 1;
+    public bool isUsed;   // dùng cho relic SingleUse
 
     [System.NonSerialized]
     public bool isEquipped;
@@ -24,7 +25,6 @@ public class RelicInstance
     public void Equip(Character owner)
     {
         if (isEquipped || relicData == null) return;
-
         relicData.OnEquip(owner, level);
         isEquipped = true;
     }
@@ -32,7 +32,6 @@ public class RelicInstance
     public void Unequip(Character owner)
     {
         if (!isEquipped || relicData == null) return;
-
         relicData.OnUnequip(owner, level);
         isEquipped = false;
     }
@@ -40,16 +39,11 @@ public class RelicInstance
     public void Upgrade(Character owner)
     {
         if (!CanUpgrade()) return;
-
-        // Nếu đang trang bị thì tháo hiệu ứng cấp cũ
         if (isEquipped)
         {
             relicData.OnUnequip(owner, level);
         }
-
         level++;
-
-        // Áp dụng hiệu ứng cấp mới
         if (isEquipped)
         {
             relicData.OnEquip(owner, level);

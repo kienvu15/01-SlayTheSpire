@@ -12,7 +12,7 @@ public class SkillIconUI : MonoBehaviour
     private static SkillIconUI currentlyOpen;
 
     [Header("Popup Panel")]
-    public GameObject popupPanel;      // assign trong inspector
+    public GameObject popupPanel; 
     public TMP_Text popupText;
     private CanvasGroup blockerGroup;
 
@@ -20,17 +20,6 @@ public class SkillIconUI : MonoBehaviour
     {
         if (popupPanel != null)
             popupPanel.SetActive(false);
-
-        // Tìm Block-Panel trong scene
-        GameObject blocker = GameObject.Find("Block-Panel");
-        if (blocker != null)
-        {
-            blockerGroup = blocker.GetComponent<CanvasGroup>();
-            if (blockerGroup == null)
-                blockerGroup = blocker.AddComponent<CanvasGroup>();
-
-            HideBlocker(); // ẩn ngay từ đầu
-        }
     }
 
     public void SetData(SkillData skill, int stacks)
@@ -73,7 +62,6 @@ public class SkillIconUI : MonoBehaviour
         else
         {
             currentlyOpen = null;
-            HideBlocker();
         }
     }
 
@@ -84,8 +72,6 @@ public class SkillIconUI : MonoBehaviour
 
         if (currentlyOpen == this)
             currentlyOpen = null;
-
-        HideBlocker();
     }
 
     private void ShowBlocker()
@@ -98,12 +84,4 @@ public class SkillIconUI : MonoBehaviour
         }
     }
 
-    private void HideBlocker()
-    {
-        if (blockerGroup != null)
-        {
-            blockerGroup.blocksRaycasts = false; // cho click xuyên qua
-            blockerGroup.interactable = false;
-        }
-    }
 }

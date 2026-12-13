@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fa1d6af9500014db9eafd7ed3957d8, type: 3}
+  m_Name: 1_Yoru_Deck_Setup
+  m_EditorClassIdentifier: Assembly-CSharp::Character_Deck_Setup
+  allCardData:
+  - {fileID: 11400000, guid: 2eebfde38ce8dc74f9f3ee19b15cb57a, type: 2}
+  - {fileID: 11400000, guid: 2eebfde38ce8dc74f9f3ee19b15cb57a, type: 2}
+  - {fileID: 11400000, guid: 2eebfde38ce8dc74f9f3ee19b15cb57a, type: 2}
+  - {fileID: 11400000, guid: 2eebfde38ce8dc74f9f3ee19b15cb57a, type: 2}
+  - {fileID: 11400000, guid: 2eebfde38ce8dc74f9f3ee19b15cb57a, type: 2}
+  - {fileID: 11400000, guid: 4a4bcc4494291924d99113e46c943288, type: 2}
+  - {fileID: 11400000, guid: 4a4bcc4494291924d99113e46c943288, type: 2}
+  - {fileID: 11400000, guid: 4a4bcc4494291924d99113e46c943288, type: 2}
+  - {fileID: 11400000, guid: 4a4bcc4494291924d99113e46c943288, type: 2}
+  - {fileID: 11400000, guid: 71163bac20add424a841d2050d008616, type: 2}
+  - {fileID: 11400000, guid: b0ce775b83b974b41885df8a7a22366e, type: 2}
+  - {fileID: 11400000, guid: 72fa38dedc5566b40b77b66891d349fb, type: 2}

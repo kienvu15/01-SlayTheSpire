@@ -20,7 +20,6 @@ MonoBehaviour:
   artworkSize: {x: 265.78, y: 167.32}
   artworkPosition: {x: 0, y: 12}
   artworkRotation: 180
-  impactProfile: {fileID: 11400000, guid: 20a5981cef014d34bbdafbeaa43505c1, type: 2}
   manaCost: 1
   description: Deal 6 damage.
   upgradedDescription: Deal 10 damage.

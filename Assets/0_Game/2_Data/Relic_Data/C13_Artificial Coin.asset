@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52deb6e4f99678f4f8e764e73f46a5a3, type: 3}
+  m_Name: C13_Artificial Coin
+  m_EditorClassIdentifier: Assembly-CSharp::ShieldPerEnemyRelic
+  relicName: Artificial Coin
+  icon: {fileID: -2059736693718283064, guid: 1287e9634f2ea8e4d9f101a02561deb0, type: 3}
+  rarity: 0
+  defaultDescription: At the end of your turn, gain 2 armor for each enemy.
+  upgradeDescription: At the end of your turn, gain 3 armor for each enemy.
+  loreDescription: 
+  canSell: 1
+  canUpgrade: 1
+  gold_Buy: 200
+  gold_Sell: 30
+  maxLevel: 2
+  upgradeCost: 50
+  defaultShieldPerEnemy: 2
+  upgradeShieldPerEnemy: 3

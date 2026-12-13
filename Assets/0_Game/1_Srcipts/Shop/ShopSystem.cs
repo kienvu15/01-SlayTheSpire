@@ -7,9 +7,9 @@
 //    [Header("References")]
 //    public AllCardData allCardDatabase;    
 //    public CardHolder playerCardHolder;    
-//    public Transform shopSlotsParent;     
+//    public Transform card_Reward_SlotsParent;     
 //    public GameObject cardDisplayPrefab;   
-//    private List<CardData> shopCards = new List<CardData>();
+//    private List<CardData> pickMe_Card = new List<CardData>();
 
 //    [Header("Relics Shop")]
 //    public AllRelicDatabase allRelicDatabase;   
@@ -44,10 +44,10 @@
 //    //public void GenerateShop()
 //    //{
 //    //    // Xoá shop cũ
-//    //    foreach (Transform child in shopSlotsParent)
+//    //    foreach (Transform child in card_Reward_SlotsParent)
 //    //        Destroy(child.gameObject);
 
-//    //    shopCards.Clear();
+//    //    pickMe_Card.Clear();
 
 //    //    // Random 3 lá
 //    //    for (int i = 0; i < 3; i++)
@@ -55,9 +55,9 @@
 //    //        CardData randomCard = allCardDatabase.GetRandomCard();
 //    //        if (randomCard == null) continue;
 
-//    //        shopCards.Add(randomCard);
+//    //        pickMe_Card.Add(randomCard);
 
-//    //        GameObject slot = Instantiate(cardDisplayPrefab, shopSlotsParent);
+//    //        GameObject slot = Instantiate(cardDisplayPrefab, card_Reward_SlotsParent);
 //    //        CardDisplay display = slot.GetComponent<CardDisplay>();
 //    //        display.LoadCard(randomCard);
 

@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public enum EffectRunCondition { Always, IfPreviousHit, IfHandEmpty }
+public enum EffectRunCondition { Always, IfPreviousHit, IfHandEmpty, IfDiscardMatched }
 
 public enum EffectTargetMode
 {
@@ -44,13 +44,11 @@ public class EffectWrapper
         switch (runCondition)
         {
             case EffectRunCondition.IfPreviousHit:
-                return targetMode == EffectTargetMode.Default
-                    ? ctx.lastHit
-                    : ctx.hitTargets.Contains(ctx.target);
-
+                return targetMode == EffectTargetMode.Default ? ctx.lastHit : ctx.hitTargets.Contains(ctx.target);
             case EffectRunCondition.IfHandEmpty:
                 return ctx.deck != null && ctx.deck.GetCurrentHandObjects().Count == 0;
-
+            case EffectRunCondition.IfDiscardMatched:
+                return ctx.discardMatchCount > 0;
             default:
                 return true;
         }

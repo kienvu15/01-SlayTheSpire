@@ -1,41 +1,44 @@
-﻿using System.Collections;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 public class Player : Character
 {
+    public static Player Instance;
+
     [Header("Player")]
     public Image avatarImage;
     public RectTransform avatarImageTR;
+    
     public Animator animator;
     public GameObject canvas;
-    AudioSource audioSource;
+    public ParticleSystem hit_Blood;
+
+    private void Awake() 
+    { 
+        Instance = this;
+    }
 
     protected override void Start()
     {
-        audioSource = GetComponent<AudioSource>();
-    }
-
-    public IEnumerator EnableCanvasAfterAnimation(string stateName)
-    {
-        yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).IsName(stateName));
-
-        yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length);
-
-        canvas.SetActive(true);
-        animator.SetBool("Enter", false);
     }
 
     public override void TakeDamage(int amount)
     {
+        int hpBefore = stats.currentHP;
 
         base.TakeDamage(amount);
 
+        if (stats.currentHP < hpBefore)
+        {
+            UIShake.instance.Shake();
+            hit_Blood.Play();
+        }
+
         if (animator != null)
         {
-            animator.SetTrigger("Hit");
-            audioSource.Play();
+            animator.Play("Hit");
         }
+
         Character_Info_UI.Instance.Update_InfoUI();
     }
 

@@ -9,8 +9,7 @@ public class RelicUIManager : MonoBehaviour
     public GameObject relicHolderPrefab;
     public Transform relicPanel;
 
-    private Dictionary<RelicInstance, RelicDisplay> relicToUI
-        = new Dictionary<RelicInstance, RelicDisplay>();
+    private Dictionary<RelicInstance, RelicDisplay> relicToUI = new Dictionary<RelicInstance, RelicDisplay>();
     
     private void OnEnable()
     {
@@ -74,4 +73,5 @@ public class RelicUIManager : MonoBehaviour
             display.UpdateRelicUI();
         }
     }
+
 }

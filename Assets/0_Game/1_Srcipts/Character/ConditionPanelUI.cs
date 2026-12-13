@@ -4,17 +4,14 @@ using UnityEngine;
 public class ConditionPanelUI : MonoBehaviour
 {
     [Header("References")]
-    public GameObject conditionIconPrefab; // Prefab của icon
-    public Transform container;             // Nơi chứa các icon
+    public GameObject conditionIconPrefab;
+    public Transform container;            
 
     [Header("Database")]
-    public ConditionIconDatabase iconDatabase; // ScriptableObject chứa mapping type -> icon + mô tả
+    public ConditionIconDatabase iconDatabase;
 
     private readonly List<ConditionIconUI> activeIcons = new();
 
-    /// <summary>
-    /// Cập nhật danh sách điều kiện đang có
-    /// </summary>
     public void UpdateConditions(List<Condition> conditions)
     {
         // Clear cũ

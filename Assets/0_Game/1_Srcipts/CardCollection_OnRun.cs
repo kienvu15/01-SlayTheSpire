@@ -1,4 +1,4 @@
-﻿using System.Collections;
+﻿using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,9 +16,8 @@ public class CardCollection_OnRun : MonoBehaviour
     public ConditionIconDatabase conditionDb;
 
     [Header("UI")]
-    public Button removeButton; 
-
-    private CardDisplay selectedCard;
+    public Button removeButton;
+    private CardDisplay currentSelectedCard;
 
     public static bool firstTimeOpen = false;
     private List<GameObject> spawnedCards = new List<GameObject>();
@@ -28,7 +27,18 @@ public class CardCollection_OnRun : MonoBehaviour
     {
         RefreshPanel();
     }
-    private void OnDisable() => ClearConditions();
+    private void OnDisable()
+    {
+        ClearConditions();
+
+        if (currentSelectedCard != null)
+        {
+            currentSelectedCard.transform.DOKill();
+            currentSelectedCard.transform.localScale = Vector3.one;
+            currentSelectedCard.outline_Glow.SetActive(false);
+            currentSelectedCard = null;
+        }
+    }
 
     public void RefreshPanel()
     {
@@ -104,6 +114,27 @@ public class CardCollection_OnRun : MonoBehaviour
 
     public void OnCard_Clicked(CardDisplay pickedCard)
     {
+        if (pickedCard == null) return;
+
+        // Reset card trước đó
+        if (currentSelectedCard != null && currentSelectedCard != pickedCard)
+        {
+            currentSelectedCard.outline_Glow.SetActive(false);
+
+            currentSelectedCard.transform
+                .DOScale(1f, 0.15f)
+                .SetEase(Ease.OutQuad);
+        }
+
+        currentSelectedCard = pickedCard;
+
+        // Highlight card hiện tại
+        pickedCard.outline_Glow.SetActive(true);
+
+        pickedCard.transform
+            .DOScale(1.08f, 0.15f)
+            .SetEase(Ease.OutBack);
+
         UIManager.Instance.CardInfo_Help(true);
         firstTimeOpen = true;
 

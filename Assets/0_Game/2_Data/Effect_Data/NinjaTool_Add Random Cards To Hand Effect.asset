@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d24debac44df57488777dbb4406ee72, type: 3}
+  m_Name: NinjaTool_Add Random Cards To Hand Effect
+  m_EditorClassIdentifier: Assembly-CSharp::AddRandomCardsToHandEffect
+  pool:
+  - {fileID: 11400000, guid: 873698a543c1d854abff1278cf0805e8, type: 2}
+  - {fileID: 11400000, guid: 96517b136150549478d9832a50e16b03, type: 2}
+  - {fileID: 11400000, guid: 9c76011ebbb494a4eba3a14a184d5889, type: 2}
+  - {fileID: 11400000, guid: 8eb534f3ada3715408e1d79a01596915, type: 2}
+  - {fileID: 11400000, guid: cf0a47440199913419c1ff7536f8b4ad, type: 2}
+  - {fileID: 11400000, guid: 1c3a99f0a47e8bd479a068db3d4c2d96, type: 2}
+  startLevel: 1
+  amount: 1
+  isTemporary: 1
+  exhaustAtEndOfTurn: 1

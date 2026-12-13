@@ -21,10 +21,9 @@ public class CardInstance
     public bool IsUpgraded => level >= 2;
     public bool IsTempUpgraded => tempBonus > 0 && level > permanentLevel;
 
-    // Nâng cấp tạm (trong trận)
-    public bool CanUpgrade => data.canUpgrade && level < data.maxLevel;
-    // Nâng cấp vĩnh viễn (shop/rest site)
-    public bool CanUpgradePermanent => data.canUpgrade && permanentLevel < data.maxLevel;
+    public bool CanUpgrade => data.canUpgrade && level < data.maxLevel;     // Nâng cấp tạm (trong trận)
+    public bool CanUpgradePermanent => data.canUpgrade && permanentLevel < data.maxLevel;     // Nâng cấp vĩnh viễn (shop/rest site)
+    [System.NonSerialized] public bool exhaustAtEndOfTurn;   // chỉ tồn tại trong trận
 
     public int ManaCost => data.manaCost;
     public string Name => data.GetName(level);

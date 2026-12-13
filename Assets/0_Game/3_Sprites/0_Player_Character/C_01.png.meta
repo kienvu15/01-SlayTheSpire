@@ -353,6 +353,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: C_01_10
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 330
+        width: 140
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f888319d2a2de374683f92e6d5deb8c5
+      internalID: 2127141682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -369,6 +391,7 @@ TextureImporter:
     nameFileIdTable:
       C_01_0: -6652753242602238152
       C_01_1: 6664601842246611660
+      C_01_10: 2127141682
       C_01_2: -5486394981216724548
       C_01_3: -1778989772525359849
       C_01_4: 1668417638306533182

@@ -5,10 +5,7 @@ public class PlayerMapController : MonoBehaviour
     public static PlayerMapController Instance;
     public Room currentRoom;  
 
-    private void Awake()
-    {
-        Instance = this;
-    }
+    private void Awake() => Instance = this;
 
     public void MoveTo(Room targetRoom)
     {
@@ -18,7 +15,7 @@ public class PlayerMapController : MonoBehaviour
         {
             currentRoom.visited = true;
             currentRoom = targetRoom;
-            MapUIManager.Instance.UpdateRoomHighlights();
+            //MapUIManager.Instance.UpdateRoomHighlights();
         }
     }
 

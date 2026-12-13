@@ -11,7 +11,7 @@ public class DamagePopupManager : MonoBehaviour
     public Canvas canvas;
 
     [Header("Pool")]
-    public int initialPoolSize = 10;
+    public int initialPoolSize = 5;
 
     private Queue<DamagePopup> pool = new Queue<DamagePopup>();
     private RectTransform canvasRect;
@@ -55,13 +55,9 @@ public class DamagePopupManager : MonoBehaviour
         return popup;
     }
 
-    public void ShowPopup(
-        Vector3 worldPosition,
-        int damageAmount,
-        bool isMiss = false)
+    public void ShowPopup(Vector3 worldPosition,int damageAmount,bool isMiss = false)
     {
         Camera worldCamera = Camera.main;
-
         if (canvas.renderMode == RenderMode.ScreenSpaceCamera ||
             canvas.renderMode == RenderMode.WorldSpace)
         {
@@ -89,15 +85,9 @@ public class DamagePopupManager : MonoBehaviour
         );
 
         DamagePopup popup = GetPopup();
-
         popup.transform.SetAsLastSibling();
+        popup.Setup(localPosition, damageAmount, isMiss, ReturnToPool);
 
-        popup.Setup(
-            localPosition,
-            damageAmount,
-            isMiss,
-            ReturnToPool
-        );
     }
 
     private void ReturnToPool(DamagePopup popup)
@@ -109,4 +99,5 @@ public class DamagePopupManager : MonoBehaviour
 
         pool.Enqueue(popup);
     }
+
 }

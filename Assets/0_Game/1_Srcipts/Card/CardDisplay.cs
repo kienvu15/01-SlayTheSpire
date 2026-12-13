@@ -26,6 +26,7 @@ public class CardDisplay : MonoBehaviour
 
     [Header("Button")]
     public Button card_Button;
+    public ParticleSystem fly_Partical;
 
     [Header("Shop UI")]
     public GameObject goldContainer;
@@ -42,7 +43,7 @@ public class CardDisplay : MonoBehaviour
 
     [HideInInspector] public CanvasGroup blockerGroup;
     [HideInInspector] public CardHolder cardholder;
-    private static CardDisplay currentlyOpen;
+    public static System.Action<CardDisplay> PickOverride;   
 
     private void Awake()
     {
@@ -50,23 +51,16 @@ public class CardDisplay : MonoBehaviour
         cardholder = FindAnyObjectByType<CardHolder>();
     }
 
-    void Start()
-    {
-        if (canvas != null)
-        {
-            canvas.sortingLayerName = "UI";
-            canvas.sortingOrder = 601;
-        }
-
-        if (cardInstance != null)
-            Refresh();
-    }
-
     public void LoadCard(CardData data) => LoadCard(new CardInstance(data));
 
     public void LoadCard(CardInstance instance)
     {
         cardInstance = instance;
+        if (canvas != null)
+        {
+            canvas.sortingLayerName = "UI";
+            canvas.sortingOrder = 601;
+        }
         Refresh();
     }
 
@@ -87,9 +81,7 @@ public class CardDisplay : MonoBehaviour
             RectTransform rect = artworkImage.rectTransform;
             rect.sizeDelta = cardData.artworkSize;
             rect.anchoredPosition = cardData.artworkPosition;
-            rect.localRotation = Quaternion.Euler(
-                0f, cardData.artworkRotation, 0f
-            );
+            rect.localRotation = Quaternion.Euler(0f, cardData.artworkRotation, 0f);
         }
 
         if (descriptionText != null)
@@ -100,12 +92,12 @@ public class CardDisplay : MonoBehaviour
 
     public void UpdateManaColor()
     {
-        if (mana_ConsumeText == null || cardInstance == null) return;
-
-        bool canPlay = ManaSystem.instance != null &&
-                       ManaSystem.instance.CanPlayCard(cardInstance);
-
-        mana_ConsumeText.color = canPlay ? Color.white : Color.red;
+        if(GameStage.Instance.ui_Phase == UIPhase.OnBattle) 
+        {
+            if (mana_ConsumeText == null || cardInstance == null) return;
+            bool canPlay = ManaSystem.instance != null && ManaSystem.instance.CanPlayCard(cardInstance);
+            mana_ConsumeText.color = canPlay ? Color.white : Color.red;
+        }
     }
 
     public int GetIntentSum()
@@ -129,6 +121,7 @@ public class CardDisplay : MonoBehaviour
     public void OnCardClick()
     {
         SoundManager.Instance.Play("SelectButton");
+        if (PickOverride != null) { PickOverride(this); return; }   // thêm dòng này
 
         if (currentMode == CardMode.Shop)
         {

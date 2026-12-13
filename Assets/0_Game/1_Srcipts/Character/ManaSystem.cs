@@ -1,6 +1,7 @@
-﻿using UnityEngine;
-using TMPro;
+﻿using DG.Tweening;
 using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
 
 public class ManaSystem : MonoBehaviour
@@ -8,8 +9,9 @@ public class ManaSystem : MonoBehaviour
     public static ManaSystem instance;
 
     [Header("Mana Settings")]
-    public int maxMana = 10;          
-    public int currentMana = 0;       
+    public int maxMana = 10;            // mana tối đa gốc từ CharacterData
+    public int bonusMaxMana = 0;        // bonus từ relic
+    public int currentMana = 0;
     public int manaPerTurn = 1;
 
     public TextMeshProUGUI ManaText;
@@ -17,7 +19,32 @@ public class ManaSystem : MonoBehaviour
     public Animator mana_Anim;
     public GameObject glow_Object;
 
-    private void Awake() => instance = this;
+    [Header("Anim Helper")]
+    [SerializeField] private GameObject Glow;
+    [SerializeField] private GameObject GlowAnim;
+
+    [SerializeField] private float fadeDuration = 0.25f;
+
+    public int TotalMaxMana => maxMana + bonusMaxMana;
+    private CanvasGroup glowCanvas;
+    private CanvasGroup glowAnimCanvas;
+
+    private Tween glowTween;
+    private Tween glowAnimTween;
+
+    private void Awake()
+    {
+        instance = this;
+
+        glowCanvas = Glow.GetComponent<CanvasGroup>();
+        glowAnimCanvas = GlowAnim.GetComponent<CanvasGroup>();
+
+        glowCanvas.alpha = 0;
+        glowAnimCanvas.alpha = 0;
+
+        Glow.SetActive(false);
+        GlowAnim.SetActive(false);
+    }
 
     public void InitMana(CharacterData playerData)
     {
@@ -27,23 +54,31 @@ public class ManaSystem : MonoBehaviour
         UpdateManaUI();
     }
 
+    public void AddMaxManaBonus(int delta)
+    {
+        bonusMaxMana += delta;
+        currentMana = Mathf.Min(currentMana, TotalMaxMana);
+        UpdateManaUI();
+        EndTurn_Noti();
+    }
     /// Reset mana mỗi lượt (gọi khi End Turn)
     public void StartTurn()
     {
         currentMana += manaPerTurn;
-        currentMana = Mathf.Clamp(currentMana, 0, maxMana);
+        currentMana = Mathf.Clamp(currentMana, 0, TotalMaxMana);
         mana_Anim.SetTrigger("ReFill");
         UpdateManaUI();
+        EndTurn_Noti();
     }
-
     public int GainMana(int amount)
     {
         if (amount <= 0) return 0;
 
         int old = currentMana;
-        currentMana = Mathf.Min(currentMana + amount, maxMana);
+        currentMana = Mathf.Min(currentMana + amount, TotalMaxMana);
         AnimHelper.Instance.PlayManaScale();
         UpdateManaUI();
+        EndTurn_Noti();
         mana_Anim.SetTrigger("ReFill");
         return currentMana - old;
     }
@@ -64,15 +99,23 @@ public class ManaSystem : MonoBehaviour
     public void SpendMana(int amount)
     {
         currentMana -= amount;
-        if (currentMana < 0) currentMana = 0;
+        if (currentMana < 0)
+        { 
+            currentMana = 0; 
+
+        }
+        if (amount > 0 && currentMana <= 0 && RelicManager.Instance != null)
+            RelicManager.Instance.ApplyOnManaDepleted();
+
         AnimHelper.Instance.PlayManaScale();
         UpdateManaUI();
+        EndTurn_Noti();
     }
 
     // reset mana to max when player enters a battle
     public void ResetManaToMax()
     {
-        currentMana = maxMana;
+        currentMana = TotalMaxMana;
         UpdateManaUI();
     }
 
@@ -88,8 +131,7 @@ public class ManaSystem : MonoBehaviour
     }
     public void UpdateManaUI()
     {
-        ManaText.text = $"{currentMana} / {maxMana}";
-
+        ManaText.text = $"{currentMana} / {TotalMaxMana}";
         if (currentMana <= 0)
         {
             ManaText.color = Color.red;
@@ -102,8 +144,73 @@ public class ManaSystem : MonoBehaviour
             Mana_Icon.color = Color.white;
             glow_Object.SetActive(true);
         }
-
         UpdateAllCardManaColors();
+    }
+
+    // Endturn Noti
+    public bool HasPlayableCard()
+    {
+        if (Deck.instance == null)
+            return false;
+        if(GameStage.Instance.ui_Phase != UIPhase.OnBattle)
+            return false;
+        List<CardInstance> handCards = Deck.instance.GetHandCards();
+        // Không có bài trên tay
+        if (handCards.Count == 0)
+            return false;
+        foreach (CardInstance card in handCards)
+        {
+            if (card == null) continue;
+            if (CanPlayCard(card))
+                return true;
+        }
+
+        return false;
+    }
+    public bool ShouldSuggestEndTurn()
+    {
+        return !HasPlayableCard();
+    }
+    public void EndTurn_Noti()
+    {
+        bool shouldShow = ShouldSuggestEndTurn();
+
+        FadeObject(Glow, glowCanvas, ref glowTween, shouldShow);
+        FadeObject(GlowAnim, glowAnimCanvas, ref glowAnimTween, shouldShow);
+
+        if (shouldShow)
+            GameStage.Instance.SetStage(GamePhase.SuggestEndTurn);
+    }
+    public void HideEndTurnNoti()
+    {
+        FadeObject(Glow, glowCanvas, ref glowTween, false);
+        FadeObject(GlowAnim, glowAnimCanvas, ref glowAnimTween, false);
+    }
+
+    private void FadeObject(GameObject obj, CanvasGroup canvasGroup, ref Tween tween, bool show)
+    {
+        if (obj == null || canvasGroup == null) return;
+
+        tween?.Kill();
+
+        if (show)
+        {
+            obj.SetActive(true);
+
+            tween = canvasGroup.DOFade(1f, fadeDuration)
+                .SetEase(Ease.OutQuad);
+        }
+        else
+        {
+            if (!obj.activeSelf) return;
+
+            tween = canvasGroup.DOFade(0f, 0.6f)
+            .SetEase(Ease.InSine)
+            .OnComplete(() =>
+            {
+                obj.SetActive(false);
+            });
+        }
     }
 
 }

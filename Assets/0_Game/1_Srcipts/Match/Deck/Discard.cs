@@ -6,10 +6,13 @@ using TMPro;
 
 public class Discard : MonoBehaviour
 {
+    public static Discard Instance;
+
     [Header("References")]
     public Transform discardTransform;
     public TextMeshProUGUI discardCountText;
     public CanvasGroup PlayerSelfCast;
+    public GameObject Glow_H;
 
     [Header("Animation")]
     public float moveDuration = 0.5f;
@@ -18,8 +21,9 @@ public class Discard : MonoBehaviour
 
     [HideInInspector]
     public List<CardInstance> discardPile = new List<CardInstance>();
-
     public int Count => discardPile.Count;
+
+    void Awake() => Instance = this;
 
     // Đưa vào discard (giữ nguyên level)
     public void AddToDiscard(CardInstance card)
@@ -33,15 +37,12 @@ public class Discard : MonoBehaviour
             PlayerSelfCast.blocksRaycasts = true;
 
         UpdateDiscardCount();
-        PunchDiscardIcon();
     }
     public void AddDirect(CardInstance card)
     {
         if (card == null) return;
 
         discardPile.Add(card);
-        UpdateDiscardCount();
-        PunchDiscardIcon();
     }
 
     /// Lấy toàn bộ bài trong discard và xóa sạch discard
@@ -60,16 +61,18 @@ public class Discard : MonoBehaviour
         UpdateDiscardCount();
     }
 
-    private void PunchDiscardIcon()
+    public void PunchDiscardIcon()
     {
         if (discardTransform == null) return;
-
+        Glow_H.SetActive(true);
+        UpdateDiscardCount();
         discardTransform.DOKill();
         discardTransform.localScale = Vector3.one;
         discardTransform.DOScale(1.2f, 0.15f)
             .SetEase(Ease.OutQuad)
             .OnComplete(() =>
             {
+                Glow_H.SetActive(false);
                 discardTransform.DOScale(1f, 0.15f).SetEase(Ease.InQuad);
             });
     }
@@ -85,11 +88,15 @@ public class Discard : MonoBehaviour
             Vector3 droppedPos = rect.position;
             rect.position = droppedPos;
 
+            ParticleSystem fly = cardGO.GetComponent<CardDisplay>().fly_Partical;
+            fly.gameObject.SetActive(true);
+            fly.Play();
+
             Sequence seq = DOTween.Sequence();
 
             seq.Append(rect.DOMove(discardTransform.position, moveDuration).SetEase(Ease.InOutQuad));
             seq.Join(rect.DOScale(Vector3.zero, scaleDuration).SetEase(Ease.InBack));
-            seq.Join(rect.DORotate(new Vector3(0, 0, 360), moveDuration, RotateMode.FastBeyond360));
+           // seq.Join(rect.DORotate(new Vector3(0, 0, 360), moveDuration, RotateMode.FastBeyond360));
 
             seq.OnComplete(() =>
             {
@@ -100,7 +107,6 @@ public class Discard : MonoBehaviour
             yield return new WaitForSeconds(delayBetweenCards);
         }
 
-        UpdateDiscardCount();
     }
 
     /// Update số lá trong discard lên UI
@@ -109,15 +115,12 @@ public class Discard : MonoBehaviour
     public void UpdateDiscardCount()
     {
         if (discardCountText == null) return;
-
         int targetCount = discardPile.Count;
-
         DOTween.Kill(discardCountText);
-
         DOTween.To(() => currentDisplayCount, x =>
         {
             currentDisplayCount = x;
-            discardCountText.text = "Discard Pile - " + currentDisplayCount.ToString();
+            discardCountText.text = "" + currentDisplayCount.ToString();
         },
         targetCount, 0.5f)
         .SetEase(Ease.OutQuad)

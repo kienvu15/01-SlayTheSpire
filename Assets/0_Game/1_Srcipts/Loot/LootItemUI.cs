@@ -55,13 +55,12 @@ public class LootItemUI : MonoBehaviour
         if (remainingLoot <= 1)
         {
             Debug.Log("All loot collected. Deactivating loot panel.");
-            UIManager.Instance.DeactiveLootPanel(); 
+            UIManager.Instance.StartCoroutine(UIManager.Instance.DeactiveLootPanel()); 
         }
     }
 
     private void CollectGold()
     {
-        SoundManager.Instance.Play("Coin");
         if (CoinManager.Instance != null)
         {
             CoinManager.Instance.AddCoins(myLootData.amount);
@@ -71,7 +70,7 @@ public class LootItemUI : MonoBehaviour
 
     private void CollectCard()
     {
-        SoundManager.Instance.Play("SelectButton");
+        GameStage.Instance.SetStage(GamePhase.OnCardPickUp);
         UIManager.Instance.ActivePickMeCardPanel();
         if (RandomCardSystem.Instance != null)
         {
@@ -81,8 +80,6 @@ public class LootItemUI : MonoBehaviour
 
     private void CollectRelic()
     {
-        SoundManager.Instance.Play("Coin");
-
         if (RelicManager.Instance != null && myLootData.relic != null)
         {
             RelicManager.Instance.AddRelic(myLootData.relic);
@@ -102,7 +99,7 @@ public class LootItemUI : MonoBehaviour
         if (remainingLoot <= 0)
         {
             Debug.Log("All loot collected. Deactivating loot holder.");
-            UIManager.Instance.DeactiveLootPanel(); 
+            UIManager.Instance.StartCoroutine(UIManager.Instance.DeactiveLootPanel());
         }
     }
 
@@ -111,4 +108,5 @@ public class LootItemUI : MonoBehaviour
         Destroy(gameObject);
         UIManager.Instance.CheckAndCloseLootPanel(UIManager.Instance.lootHolder.transform);
     }
+
 }

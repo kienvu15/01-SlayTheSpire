@@ -69,35 +69,13 @@ public class Room : MonoBehaviour
     {
         Debug.Log($"Room clicked: {type} at {gridPos}");
         if (type == RoomType.Start) return;
+        if(GameStage.Instance.CurrentPhase == GamePhase.FirstTimeBattle || GameStage.Instance.CurrentPhase == GamePhase.BattleTime) return;
+        if (GameStage.Instance.ui_Phase == UIPhase.AfterBattle) return;
+
         Room currentRoom = PlayerMapController.Instance.currentRoom;
         if (currentRoom == null || !incoming.Contains(currentRoom))
             return;
         MapUIManager.Instance.SelectRoom(this);
-
-        //if (incoming.Contains(PlayerMapController.Instance.currentRoom))
-        //{ 
-        //    MapUIManager.Instance.SelectRoom(this);
-        //}
-
-        // SoundManager.Instance.Play("PencilDraw", null, 1);
-        //if (selectSlider != null)
-        //  StartCoroutine(FillSelectSlider());
-
-        //if (anim != null)
-        //anim.SetBool("Click", true);
-
-        //if (goButton != null)
-        //{
-        // goButton.gameObject.SetActive(true);
-        // goButton.transform.SetParent(buttonEnterParent.transform, false);
-        //}
-
-        //if (!hasMovedOnce)
-        //{
-        // hasMovedOnce = true;
-        // StartCoroutine(MoveButtonParRight());
-        //}
-        //}
     }
 
     public void SetSelected(bool selected)

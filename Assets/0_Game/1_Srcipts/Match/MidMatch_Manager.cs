@@ -22,18 +22,7 @@ public class MidMatch_Manager : MonoBehaviour
     public float waitAfterDiscardAnimations = 0.5f;
     public float waitBeforeRefill = 3f;
 
-    private void Awake()
-    {
-        instance = this;
-    }
-
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.P))
-        {
-            EndTurn();
-        }
-    }
+    private void Awake() => instance = this;
 
     // Button END TURN được gọi từ UI
     public void EndTurn()
@@ -45,21 +34,25 @@ public class MidMatch_Manager : MonoBehaviour
         }
 
         StartCoroutine(EndTurnRoutine());
+        ManaSystem.instance.HideEndTurnNoti();
     }
 
     private IEnumerator EndTurnRoutine()
     {
         GameStage.Instance.SetBusy(true);
-
-        // 1. Chờ mọi lá đã xếp hàng chạy xong
+        // 1. Chờ Action Queue
         yield return ActionQueue.Instance.WaitUntilIdle();
-
-        // 2. Discard tay còn lại
+        // 2. Discard các lá bài còn trên tay
         var handObjects = new List<GameObject>(deck.GetCurrentHandObjects());
-        foreach (var go in handObjects)
+        foreach (GameObject cardGO in handObjects)
         {
-            var cd = go != null ? go.GetComponent<CardDisplay>() : null;
-            if (cd != null && cd.cardInstance != null)
+            if (cardGO == null) continue;
+            CardDisplay cd = cardGO.GetComponent<CardDisplay>();
+            if (cd == null || cd.cardInstance == null) continue;
+
+            if (cd.cardInstance.exhaustAtEndOfTurn)
+                deck.RemoveCardFromCollection(cd.cardInstance);   // xóa hẳn khỏi allCards, không vào discard
+            else
                 discard.AddDirect(cd.cardInstance);
         }
         if (handObjects.Count > 0)
@@ -69,56 +62,66 @@ public class MidMatch_Manager : MonoBehaviour
         }
         yield return new WaitForSeconds(waitAfterDiscardAnimations);
 
-        // 3. Enemy turn qua queue
+        // Relic: hiệu ứng cuối lượt người chơi
+        if (RelicManager.Instance != null && enemySystem != null)
+            RelicManager.Instance.ApplyOnPlayerTurnEnd(enemySystem.enemies);
+        // Skill cuối lượt: StoneSkin gain shield
+        if (player != null)
+            player.TriggerEndTurnSkills();
+
+        // 3. Enemy Turn
+        GameStage.Instance.StartEnemyTurn();
+        if (player != null)
+            player.DecreaseEnemyConditions();
         ActionQueue.Instance.Enqueue(new EnemyTurnAction());
         yield return ActionQueue.Instance.WaitUntilIdle();
 
-        // 4. Player start turn
-        if (player != null) player.TriggerConditionEffects();
+        ActionQueue.Instance.ResetTurnCounters();
+        // 4. Player Start Turn
+        if (player != null)
+        {
+            player.TickTurnSkills();
+            player.TriggerConditionEffects();
+        }
         yield return new WaitForSeconds(0.5f);
         yield return StartCoroutine(TryDrawNextHand());
-
+        enemySystem.SetAllEnemyIntentAction(false);
         deck.UpdateUI();
-        if (discard != null) discard.UpdateDiscardCount();
-        GameStage.Instance.SetBusy(false);
+        if (discard != null)
+            discard.UpdateDiscardCount();
+        // 5. Hoàn thành lượt, chuyển về Player
+        GameStage.Instance.StartPlayerTurn();
     }
 
     private IEnumerator TryDrawNextHand()
     {
         if (manaSystem != null)
             manaSystem.StartTurn();
-
-        Debug.Log($"[MidMatch_Manager] Trying to draw {handSize} cards for next hand.");
+        if (RelicManager.Instance != null)
+            RelicManager.Instance.ApplyOnPlayerTurnStart();
         int need = handSize;
-
         while (need > 0)
         {
             int available = deck.GetDeckCount();
-
             if (available > 0)
             {
                 int drawNow = Mathf.Min(available, need);
-                Debug.Log($"[MidMatch_Manager] Drawing {drawNow} cards (need left {need})");
                 yield return StartCoroutine(deck.DrawCards(drawNow));
                 need -= drawNow;
             }
             else
             {
                 // Deck hết -> chờ trước khi refill
-                Debug.Log($"[MidMatch_Manager] Deck empty. Waiting {waitBeforeRefill}s before refill...");
                 yield return new WaitForSeconds(waitBeforeRefill);
-
                 // Refill từ discard
                 List<CardInstance> taken = discard.TakeAllCards();
                 if (taken.Count > 0)
                 {
-                    Debug.Log($"[MidMatch_Manager] Taken {taken.Count} cards from discard to deck.");
                     deck.ReceiveCards(taken);
                     deck.ShuffleDeck();
                 }
                 else
                 {
-                    Debug.Log("[MidMatch_Manager] Discard also empty. Cannot draw more cards.");
                     break;
                 }
             }

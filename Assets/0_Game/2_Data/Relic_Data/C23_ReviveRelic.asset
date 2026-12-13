@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f0dcee500df93b4783d4467c254e243, type: 3}
+  m_Name: C23_ReviveRelic
+  m_EditorClassIdentifier: Assembly-CSharp::ReviveRelic
+  relicName: Lucky Clover
+  icon: {fileID: -3559479775258917438, guid: 1287e9634f2ea8e4d9f101a02561deb0, type: 3}
+  rarity: 0
+  defaultDescription: When HP becomes 0 during battle, revive with 25% of your max
+    HP. Takes effect only once per game.
+  upgradeDescription: When HP becomes 0 during battle, revive with 50% of your max
+    HP. Takes effect only once per game.
+  loreDescription: 
+  canSell: 1
+  canUpgrade: 1
+  gold_Buy: 180
+  gold_Sell: 30
+  maxLevel: 2
+  upgradeCost: 120
+  defaultHpPercent: 0.25
+  upgradeHpPercent: 0.5

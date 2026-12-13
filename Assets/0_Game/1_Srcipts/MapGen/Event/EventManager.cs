@@ -97,7 +97,7 @@ public class EventManager : MonoBehaviour
             {
                 case EventResultType.Leave:
                     gameObject.SetActive(false);
-                    UIManager.Instance.ToolImage.SetActive(true);
+                    //UIManager.Instance.ToolImage.SetActive(true);
                     //GameSystem.Instance.isBattlePhase = false;
                     //GameSystem.Instance.BattleUICanvas = null;
                     break;
@@ -121,7 +121,7 @@ public class EventManager : MonoBehaviour
                     break;
 
                 case EventResultType.Shop:
-                    MapUIManager.Instance.OpenShop();
+                    //MapUIManager.Instance.OpenShop();
                     break;
 
                 case EventResultType.Relic:
@@ -143,8 +143,8 @@ public class EventManager : MonoBehaviour
         else
         {
             eventPanel.SetActive(false);
-            UIManager.Instance.MapOBB.SetActive(true);
-            UIManager.Instance.MapStuffs.SetActive(true);
+            //UIManager.Instance.MapOBB.SetActive(true);
+            //UIManager.Instance.MapStuffs.SetActive(true);
             Debug.Log("Call here, dumb ass");
         }
 

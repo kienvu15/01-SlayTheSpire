@@ -1,10 +1,10 @@
-﻿using UnityEngine;
+﻿
+using UnityEngine;
 
 public class CardHolder : MonoBehaviour
 {
     [Header("Card_Deck")]
     public Deck deck;
-
     private CharacterData playerData;
 
     public void Initialize(CharacterData data)
@@ -26,18 +26,25 @@ public class CardHolder : MonoBehaviour
         deck.BuildDeck(playerData.startDeck.allCardData);
     }
 
-    // Thêm card vào Draw Pile
+    // Thêm card mới vào Draw Pile và All Cards
     public void AddCard(CardData card)
     {
-        if (card == null) return;
+        if (card == null || deck == null) return;
 
-        deck.AddCard(card);
+        deck.AddCardToDrawPile(card);
     }
 
-    // Xóa card khỏi Draw Pile
+    // Thêm CardInstance để giữ nguyên level
+    public void AddCard(CardInstance card)
+    {
+        if (card == null || deck == null) return;
+
+        deck.AddCardToDrawPile(card);
+    }
+
     public void RemoveCard(CardData card)
     {
-        if (card == null) return;
+        if (card == null || deck == null) return;
 
         deck.RemoveFromDeck(card);
     }

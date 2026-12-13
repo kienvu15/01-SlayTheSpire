@@ -25,6 +25,10 @@ public class EffectContext
     public List<EnemyView> enemies;         
     public HashSet<Character> hitTargets = new HashSet<Character>();
 
+    // EffectContext
+    public int discardMatchCount;                                  // số lá bỏ đúng type
+    public List<CardInstance> discardedCards = new List<CardInstance>();
+
     public int GetValue(int baseValue) => hasOverride ? overrideValue : baseValue;
 }
 

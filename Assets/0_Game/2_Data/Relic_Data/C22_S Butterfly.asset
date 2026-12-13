@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a32ae8aaf5f3a34cb27522569d7c577, type: 3}
+  m_Name: C22_S Butterfly
+  m_EditorClassIdentifier: Assembly-CSharp::HealOnEnterShopRelic
+  relicName: S Butterfly
+  icon: {fileID: 3433818784718798612, guid: 1287e9634f2ea8e4d9f101a02561deb0, type: 3}
+  rarity: 0
+  defaultDescription: Heal 15 HP when enter Shop.
+  upgradeDescription: None.
+  loreDescription: 
+  canSell: 1
+  canUpgrade: 0
+  gold_Buy: 100
+  gold_Sell: 40
+  maxLevel: 0
+  upgradeCost: 0
+  defaultHeal: 15

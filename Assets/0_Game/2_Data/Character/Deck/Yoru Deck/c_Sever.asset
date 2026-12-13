@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85c5f1589e0e5e24c9e482cd451c75e4, type: 3}
+  m_Name: c_Sever
+  m_EditorClassIdentifier: 
+  cardName: Sever
+  cardType: 0
+  effectOn: 1
+  isUnplayable: 0
+  exhaustOnPlay: 0
+  artwork: {fileID: -864166092402290260, guid: abb6a1c2ecbc6894486d6628f5cf6cfa, type: 3}
+  artworkSize: {x: 182, y: 116}
+  artworkPosition: {x: 0, y: 0}
+  artworkRotation: 0
+  manaCost: 2
+  description: "Deal 7 dmg, +3 n\u1EBFu m\u1EE5c ti\xEAu c\xF3 condition"
+  upgradedDescription: "Deal 11 dmg, +3 n\u1EBFu m\u1EE5c ti\xEAu c\xF3 condition"
+  canUpgrade: 1
+  maxLevel: 2
+  upgradeCost: 50
+  requirements: []
+  effects:
+  - effect: {fileID: 11400000, guid: c1e67f178853e744fa8cb5ba92f02898, type: 2}
+    runCondition: 0
+    targetMode: 0
+    targetCount: 0
+    slotRange: 0
+    overrideValue: 1
+    valueOverride: 7
+    upgradeOverrideValue: 1
+    upgradeValueOverride: 11
+  goldCost: 23
+  hasKeywordInfo: 0

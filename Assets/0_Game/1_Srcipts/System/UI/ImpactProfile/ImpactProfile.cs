@@ -1,5 +1,4 @@
-﻿
-using UnityEngine;
+﻿using UnityEngine;
 
 public enum ImpactEffectKind
 {
@@ -70,8 +69,7 @@ public class ImpactProfile : ScriptableObject
             }
         }
 
-        return defaultImpact != null &&
-               defaultImpact.prefab != null
+        return defaultImpact != null && defaultImpact.prefab != null
             ? defaultImpact
             : null;
     }

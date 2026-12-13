@@ -31,6 +31,4 @@ public class BattleManager : MonoBehaviour
         return candidates[Random.Range(0, candidates.Count)];
     }
 
-
-
 }

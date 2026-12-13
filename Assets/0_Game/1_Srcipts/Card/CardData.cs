@@ -27,15 +27,14 @@ public class CardData : ScriptableObject
 
     [Header("Card Settings")]
     public bool isUnplayable = false;
+    [Header("Exhaust")]
+    public bool exhaustOnPlay = false;
 
     [Header("Visuals")]
     public Sprite artwork;
     public Vector2 artworkSize = new Vector2(150f, 150f);
     public Vector2 artworkPosition = Vector2.zero;
     public float artworkRotation = 0f;
-
-    [Header("Attack Impact")]
-    public ImpactProfile impactProfile;
 
     [Header("ManaCost & Description")]
     public int manaCost;
@@ -79,7 +78,6 @@ public class CardData : ScriptableObject
     }
     public string GetDescription(int level) => (level >= 2 && !string.IsNullOrEmpty(upgradedDescription)) ? upgradedDescription : description;
     public string GetName(int level) => level >= 2 ? cardName + "+" : cardName;
-    // public bool IsSpecial() => cardType == CardType.Special;
     public bool IsSelfCast() => effectOn == EffectOn.Self;
     public bool IsOpponentCast() => effectOn == EffectOn.Opponent;
     public bool IsAllCast() => effectOn == EffectOn.All;

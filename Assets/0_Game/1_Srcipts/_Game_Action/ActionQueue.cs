@@ -23,6 +23,9 @@ public class ActionQueue : MonoBehaviour
     public bool IsPlayerInputLocked => IsProcessing;
     public bool IsProcessing { get; private set; }
     public int Pending => queue.Count + (IsProcessing ? 1 : 0);
+    public int CardsPlayedThisTurn { get; private set; }
+    public void ResetTurnCounters() => CardsPlayedThisTurn = 0;
+    public void RegisterCardPlayed() => CardsPlayedThisTurn++;     // Gọi sau khi một lá đã chạy xong
 
     private void Awake() => Instance = this;
 
