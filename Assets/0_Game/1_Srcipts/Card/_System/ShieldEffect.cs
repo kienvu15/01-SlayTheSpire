@@ -11,6 +11,7 @@ public class ShieldEffect : EffectData
     {
         Character t = ctx.target != null ? ctx.target : ctx.self;
         if (t == null) return false;
+
         t.AddShield(ctx.GetValue(shield));
         return true;
     }

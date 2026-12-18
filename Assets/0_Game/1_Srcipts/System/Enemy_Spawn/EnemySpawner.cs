@@ -26,7 +26,39 @@ public class EnemySpawner : MonoBehaviour
 
         StartNewEncounter(battleCount);
     }
+    public EnemyView SpawnEnemyAt(EnemyData data, Spot slot)
+    {
+        if (data == null || slot == null || slot.isOccupied) return null;
+        GameObject enemyGO = Instantiate(baseEnemyPrefab, slot.transform);
+        EnemyView enemy = enemyGO.GetComponent<EnemyView>();
+        if (enemy == null)
+        {
+            Debug.LogError("[EnemySpawner] Missing EnemyView!");
+            Destroy(enemyGO);
+            return null;
+        }
 
+        enemy.Initialize(data);
+
+        RectTransform enemyRect = enemyGO.GetComponent<RectTransform>();
+        if (enemyRect != null)
+        {
+            enemyRect.localPosition = Vector3.zero;
+            enemyRect.anchoredPosition = Vector2.zero;
+        }
+
+        EnemyDropZone dropZone = enemyGO.GetComponentInChildren<EnemyDropZone>();
+        if (dropZone != null)
+        {
+            dropZone.deck = UIManager.Instance.deck;
+            dropZone.discard = UIManager.Instance.discardScript;
+        }
+
+        slot.occupant = enemy;
+        slot.isOccupied = true;
+        enemy.currentSlot = slot;
+        return enemy;
+    }
     public void SpawnWave(int waveIndex)
     {
         if (currentEncounter == null ||
@@ -42,60 +74,37 @@ public class EnemySpawner : MonoBehaviour
 
         Spot[] slots = SlotManager.Instance.GetAllSlots();
 
+        // 1. Chốt enemy + gom slot hợp lệ
+        var datas = new List<EnemyData>();
+        var slotIndices = new List<int>();
+
         foreach (EnemySpawnData spawnData in wave.enemies)
         {
-            if (spawnData == null || spawnData.enemyData == null)
-                continue;
+            if (spawnData == null) continue;
 
             int index = spawnData.slotIndex;
+            if (index < 0 || index >= slots.Length) continue;
 
-            if (index < 0 || index >= slots.Length)
-                continue;
+            EnemyData data = spawnData.Resolve();
+            if (data == null) continue;
 
-            Spot slot = slots[index];
-
-            if (slot == null || slot.isOccupied)
-                continue;
-
-            GameObject enemyGO = Instantiate(
-                baseEnemyPrefab,
-                slot.transform
-            );
-
-            EnemyView enemy = enemyGO.GetComponent<EnemyView>();
-
-            if (enemy == null)
-            {
-                Debug.LogError("[EnemySpawner] Missing EnemyView!");
-                Destroy(enemyGO);
-                continue;
-            }
-
-            // Truyền dữ liệu enemy
-            enemy.Initialize(spawnData.enemyData);
-
-            RectTransform enemyRect =
-                enemyGO.GetComponent<RectTransform>();
-
-            if (enemyRect != null)
-            {
-                enemyRect.localPosition = Vector3.zero;
-                enemyRect.anchoredPosition = Vector2.zero;
-            }
-
-            EnemyDropZone dropZone =
-                enemyGO.GetComponentInChildren<EnemyDropZone>();
-
-            if (dropZone != null)
-            {
-                dropZone.deck = UIManager.Instance.deck;
-                dropZone.discard = UIManager.Instance.discardScript;
-            }
-
-            slot.occupant = enemy;
-            slot.isOccupied = true;
-            enemy.currentSlot = slot;
+            datas.Add(data);
+            slotIndices.Add(index);
         }
+
+        // 2. Đổi chỗ random (Fisher-Yates) nếu bật
+        if (wave.shuffleSlots && slotIndices.Count > 1)
+        {
+            for (int i = slotIndices.Count - 1; i > 0; i--)
+            {
+                int j = Random.Range(0, i + 1);
+                (slotIndices[i], slotIndices[j]) = (slotIndices[j], slotIndices[i]);
+            }
+        }
+
+        // 3. Spawn
+        for (int i = 0; i < datas.Count; i++)
+            SpawnEnemyAt(datas[i], slots[slotIndices[i]]);
 
         enemySystem.RefreshEnemies();
     }

@@ -17,22 +17,30 @@ MonoBehaviour:
   base_DEF: 0
   base_SPD: 25
   maxConditions: 5
-  enemySprite: {fileID: -4981241387220138696, guid: 26e69d75ac9d1da4d8405c54942c187f, type: 3}
+  enemySprite: {fileID: 2508014241564594668, guid: 18a0a0631795e9e47abf0d24ba849129, type: 3}
   rotation: {x: 0, y: 0, z: 0}
+  enemySprite_Position: {x: 0, y: 0}
   CanvasHieght: 459.97
   hpSlider_Hieght: 200
-  hpSlider_Position: {x: -35, y: 14}
-  CardDrop: {x: 287.36, y: 331.96}
-  CardDropPosition: {x: -6.3225, y: 0}
+  hpSlider_Position: {x: 0, y: 0}
+  CardDrop: {x: 314.8, y: 345.66}
+  CardDropPosition: {x: 0, y: -13.7}
   local_Scale: {x: 0.9, y: 0.9, z: 0.9}
   avatar_localScale: {x: 0.8, y: 0.8, z: 0.8}
+  enemy_Intend_Position: {x: 0, y: -97}
+  targetHelper: {x: 0, y: -40}
   isBoss: 0
+  passives:
+  - {fileID: 11400000, guid: bbf2db15ddf45934295facb27cd69285, type: 2}
   canBeMoved: 1
   actionPatternAssets:
   - {fileID: 11400000, guid: e3097f096604e3249ab4efbe0ff291c5, type: 2}
   - {fileID: 11400000, guid: 198ad18800058d245afb0d0bf6737da6, type: 2}
+  - {fileID: 11400000, guid: 2feec3a311a54834388b9973ba3ab793, type: 2}
   overrideValuesPattern:
   - values: 07000000
     overrideCooldown: 0
   - values: 03000000
-    overrideCooldown: 0
+    overrideCooldown: 4
+  - values: 01000000
+    overrideCooldown: 2

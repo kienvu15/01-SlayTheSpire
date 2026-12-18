@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class MidMatch_Manager : MonoBehaviour
@@ -40,6 +41,7 @@ public class MidMatch_Manager : MonoBehaviour
     private IEnumerator EndTurnRoutine()
     {
         GameStage.Instance.SetBusy(true);
+        UIManager.Instance.GameBusyStage();
         // 1. Chờ Action Queue
         yield return ActionQueue.Instance.WaitUntilIdle();
         // 2. Discard các lá bài còn trên tay
@@ -84,12 +86,14 @@ public class MidMatch_Manager : MonoBehaviour
             player.TriggerConditionEffects();
         }
         yield return new WaitForSeconds(0.5f);
+        UIManager.Instance.endTurn_Button.GetComponentInChildren<TextMeshProUGUI>().text = "EndTurn";
         yield return StartCoroutine(TryDrawNextHand());
         enemySystem.SetAllEnemyIntentAction(false);
         deck.UpdateUI();
         if (discard != null)
             discard.UpdateDiscardCount();
         // 5. Hoàn thành lượt, chuyển về Player
+        UIManager.Instance.UnBusyStage();
         GameStage.Instance.StartPlayerTurn();
     }
 

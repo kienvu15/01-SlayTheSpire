@@ -17,24 +17,29 @@ public class EnemyTurnAction : GameAction
         {
             if (e == null || e.stats.currentHP <= 0) continue;
             if (player.stats.currentHP <= 0) break;
-
-            if (e.isStunned) { e.TickStun(); continue; }
-
-            // anim -> hit -> Apply -> anim xong
+            if (e.isStunned)
+            {
+                e.TickStun();
+                e.DecreaseEnemySelfConditions();
+                continue;
+            }
             yield return e.StartCoroutine(e.PerformActionRoutine(player));
-
-            // Chờ projectile/impact do Apply sinh ra
             yield return NewAttackImpactManager.Instance.WaitForAllImpacts(1.5f);
-            yield return new WaitForSeconds(0.2f);                                     // thở một chút
+
+            //yield return new WaitForSeconds(0.3f);
+            e.DecreaseEnemySelfConditions();
+
+            yield return new WaitForSeconds(0.2f);
         }
 
-        // End turn: giảm condition
+        // End turn
         foreach (var e in enemySystem.enemies.ToArray())
         {
             if (e == null) continue;
             e.DecreasePlayerConditions();
-            e.DecreaseEnemySelfConditions();
+            // bỏ DecreaseEnemySelfConditions ở đây
         }
         player.DecreasePlayerSelfConditions();
     }
+
 }

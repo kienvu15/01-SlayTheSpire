@@ -30,6 +30,7 @@ public class HandLayout : MonoBehaviour
     public bool useCurve = false;
 
     private GameObject selectedCard;
+    private GameObject draggingCard;
     private List<GameObject> currentCards;
 
     private Dictionary<GameObject, Vector3> originalScales =
@@ -49,6 +50,7 @@ public class HandLayout : MonoBehaviour
 
     public void EndDragCard(GameObject card)
     {
+        if (draggingCard == card) draggingCard = null;
         if (selectedCard != card) return;
 
         selectedCard = null;
@@ -64,6 +66,8 @@ public class HandLayout : MonoBehaviour
 
         cards.RemoveAll(card => card == null);
         currentCards = cards;
+        if (draggingCard != null && !cards.Contains(draggingCard))
+            draggingCard = null;
 
         foreach (GameObject card in cards)
         {
@@ -89,20 +93,25 @@ public class HandLayout : MonoBehaviour
             if (cardCanvas == null) continue;
 
             cardCanvas.overrideSorting = true;
-
-            // Card càng bên phải càng nằm trên
             cardCanvas.sortingOrder = 601 + i;
         }
 
-        // Card đang chọn luôn nằm trên cùng
         if (selectedCard != null)
         {
             Canvas selectedCanvas = selectedCard.GetComponent<Canvas>();
-
             if (selectedCanvas != null)
                 selectedCanvas.sortingOrder = 1000;
         }
+
+        // Lá đang kéo luôn cao nhất
+        if (draggingCard != null)
+        {
+            Canvas dragCanvas = draggingCard.GetComponent<Canvas>();
+            if (dragCanvas != null)
+                dragCanvas.sortingOrder = 2000;
+        }
     }
+
     // SELECT CARD
     public void SelectCard(List<GameObject> cards, GameObject card)
     {
@@ -134,7 +143,7 @@ public class HandLayout : MonoBehaviour
     {
         if (card == null || currentCards == null) return;
         if (!currentCards.Contains(card)) return;
-
+        if (draggingCard == card) draggingCard = null;
         selectedCard = card;
 
         UpdateSelectedGlow();
@@ -149,18 +158,23 @@ public class HandLayout : MonoBehaviour
         if (!originalScales.ContainsKey(card))
             originalScales.Add(card, card.transform.localScale);
 
-        CardDisplay display = card.GetComponent<CardDisplay>();
+        draggingCard = card;
 
-        if (display != null && display.outline_Glow != null)
-            display.outline_Glow.SetActive(true);
+        // Lá đang kéo trở thành lá được chọn => lá cũ tự mất highlight,
+        // hạ độ nâng và scale về bình thường
+        selectedCard = card;
+        UpdateSelectedGlow();
 
-        Canvas displayCV = display.GetComponent<Canvas>();
-        displayCV.overrideSorting = true;
-        displayCV.sortingOrder = 2000;
+        Canvas cv = card.GetComponent<Canvas>();
+        if (cv != null)
+        {
+            cv.overrideSorting = true;
+            cv.sortingOrder = 2000;
+        }
 
+        ApplyLayout(true);   // các lá còn lại sắp xếp lại, chừa chỗ trống cho lá đang kéo
 
         card.transform.DOKill();
-
         card.transform.DOScale(
             originalScales[card] * selectionScale,
             selectionDuration
@@ -202,41 +216,24 @@ public class HandLayout : MonoBehaviour
 
         int count = currentCards.Count;
         if (count == 0) return;
-
         RectTransform parentRect = GetComponent<RectTransform>();
-
-        float cardWidth =
-            currentCards[0].GetComponent<RectTransform>().rect.width;
-
+        float cardWidth = currentCards[0].GetComponent<RectTransform>().rect.width;
         int selectedIndex = currentCards.IndexOf(selectedCard);
 
         // Khoảng cách cố định giữa các lá bài
-        float spacing = Mathf.Min(
-            maxCardSpacing,
-            cardWidth * cardOverlap
-        ) + extraGap;
+        float spacing = Mathf.Min(maxCardSpacing,cardWidth * cardOverlap) + extraGap;
 
         if (count > 1)
         {
-            float totalIntervals = selectedIndex >= 0
-                ? count
-                : count - 1;
-
+            float totalIntervals = selectedIndex >= 0 ? count : count - 1;
             // Giới hạn trong chiều rộng vùng bài
-            float availableSpacing =
-                Mathf.Max(0f, parentRect.rect.width - cardWidth)
-                / totalIntervals;
-
+            float availableSpacing = Mathf.Max(0f, parentRect.rect.width - cardWidth) / totalIntervals;
             spacing = Mathf.Min(spacing, availableSpacing);
-
             // Giới hạn độ rộng khi sử dụng Curve
             if (useCurve)
             {
-                float maxHalfWidth =
-                    curveRadius * Mathf.Sin(maxFanAngle * Mathf.Deg2Rad);
-
+                float maxHalfWidth = curveRadius * Mathf.Sin(maxFanAngle * Mathf.Deg2Rad);
                 float halfWidth = totalIntervals * spacing * 0.5f;
-
                 if (halfWidth > maxHalfWidth && halfWidth > 0f)
                     spacing *= maxHalfWidth / halfWidth;
             }
@@ -249,7 +246,7 @@ public class HandLayout : MonoBehaviour
         {
             GameObject card = currentCards[i];
             if (card == null) continue;
-
+            if (card == draggingCard) continue;
             RectTransform rect = card.GetComponent<RectTransform>();
 
             float x = startX + i * spacing;
@@ -271,55 +268,30 @@ public class HandLayout : MonoBehaviour
             {
                 float safeRadius = Mathf.Max(0.01f, curveRadius);
 
-                float sin = Mathf.Clamp(
-                    x / safeRadius,
-                    -0.99f,
-                    0.99f
-                );
-
+                float sin = Mathf.Clamp(x / safeRadius,-0.99f,0.99f);
                 float angle = Mathf.Asin(sin);
-
-                y = safeRadius * Mathf.Cos(angle)
-                    - safeRadius + baseYOffset;
-
+                y = safeRadius * Mathf.Cos(angle) - safeRadius + baseYOffset;
                 rotation = -angle * Mathf.Rad2Deg;
             }
 
             bool isSelected = card == selectedCard;
-
             SetCardOnTop(card, isSelected);
 
             if (isSelected)
                 y += selectionLift;
 
             Vector2 targetPosition = new Vector2(x, y);
-
-            Quaternion targetRotation =
-                Quaternion.Euler(0f, 0f, rotation);
-
+            Quaternion targetRotation = Quaternion.Euler(0f, 0f, rotation);
             Vector3 baseScale = originalScales[card];
 
-            Vector3 targetScale = isSelected
-                ? baseScale * selectionScale
-                : baseScale;
-
+            Vector3 targetScale = isSelected? baseScale * selectionScale : baseScale;
             if (animate)
             {
                 rect.DOKill();
                 card.transform.DOKill();
-
-                rect.DOAnchorPos(targetPosition, animationDuration)
-                    .SetEase(Ease.OutCubic);
-
-                rect.DOLocalRotateQuaternion(
-                    targetRotation,
-                    animationDuration
-                ).SetEase(Ease.OutCubic);
-
-                card.transform.DOScale(
-                    targetScale,
-                    animationDuration
-                ).SetEase(Ease.OutCubic);
+                rect.DOAnchorPos(targetPosition, animationDuration).SetEase(Ease.OutCubic);
+                rect.DOLocalRotateQuaternion(targetRotation,animationDuration).SetEase(Ease.OutCubic);
+                card.transform.DOScale(targetScale,animationDuration).SetEase(Ease.OutCubic);
             }
             else
             {
@@ -331,11 +303,7 @@ public class HandLayout : MonoBehaviour
     }
 
     // GET TARGET POSITION
-    public bool TryGetCardTarget(
-        List<GameObject> cards,
-        int cardIndex,
-        out Vector2 targetPosition,
-        out Quaternion targetRotation)
+    public bool TryGetCardTarget(List<GameObject> cards,int cardIndex,out Vector2 targetPosition,out Quaternion targetRotation)
     {
         targetPosition = Vector2.zero;
         targetRotation = Quaternion.identity;
@@ -403,7 +371,7 @@ public class HandLayout : MonoBehaviour
     public void ResetSortingOrder(GameObject card)
     {
         if (card == null) return;
-
+        if (draggingCard == card) draggingCard = null;
         UpdateCardSortingOrders();
     }
 

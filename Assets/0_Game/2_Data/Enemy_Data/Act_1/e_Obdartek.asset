@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3793ed6d1b6c36d4497c7d8bc3703ec7, type: 3}
+  m_Name: e_Obdartek
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: Obdartek
+  maxHP: {x: 82, y: 90}
+  base_DEF: 0
+  base_SPD: 50
+  maxConditions: 5
+  enemySprite: {fileID: -6352164537179573169, guid: 18a0a0631795e9e47abf0d24ba849129, type: 3}
+  rotation: {x: 0, y: 0, z: 0}
+  enemySprite_Position: {x: 0, y: 0}
+  CanvasHieght: 443.2
+  hpSlider_Hieght: 300
+  hpSlider_Position: {x: 0, y: 0}
+  CardDrop: {x: 316.67, y: 443.2}
+  CardDropPosition: {x: 0, y: 11}
+  local_Scale: {x: 0.9, y: 0.9, z: 0.9}
+  avatar_localScale: {x: 0.9, y: 0.9, z: 0.9}
+  enemy_Intend_Position: {x: 0, y: 94}
+  targetHelper: {x: 0, y: 82}
+  isBoss: 0
+  passives: []
+  canBeMoved: 1
+  actionPatternAssets:
+  - {fileID: 11400000, guid: e3097f096604e3249ab4efbe0ff291c5, type: 2}
+  - {fileID: 11400000, guid: e3097f096604e3249ab4efbe0ff291c5, type: 2}
+  - {fileID: 11400000, guid: cf20cd3f80d87d4459f8374acea3f584, type: 2}
+  - {fileID: 11400000, guid: 0d20f105826efef46b5beb6474dec25b, type: 2}
+  overrideValuesPattern:
+  - values: 0e000000
+    overrideCooldown: 0
+  - values: 10000000
+    overrideCooldown: 0
+  - values: 0800000002000000
+    overrideCooldown: 2
+  - values: 04000000
+    overrideCooldown: 2

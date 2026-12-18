@@ -6144,6 +6144,7 @@ MonoBehaviour:
   card_Name: {fileID: 8490917893750378758}
   artworkImage: {fileID: 6862107642732123817}
   outline_Glow: {fileID: 5720511248075860735}
+  normalGlow: {fileID: 5698400973273567450}
   mana_Container: {fileID: 5943776600364827187}
   mana_ConsumeText: {fileID: 1536240082087769951}
   descriptionText: {fileID: 7095868600988776380}
@@ -6174,6 +6175,8 @@ MonoBehaviour:
   cardDisplay: {fileID: 1334775138586945828}
   PlaySelfCast: {fileID: 0}
   playSelfCast: {fileID: 0}
+  targetingStartY: 0.3
+  snapDuration: 0.15
 --- !u!223 &7101333476334197516
 Canvas:
   m_ObjectHideFlags: 0

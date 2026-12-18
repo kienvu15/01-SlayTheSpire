@@ -35,6 +35,7 @@ public class EnemyAction : ScriptableObject
 
     public void Apply(Character self, Character target = null, List<int> overrideValues = null)
     {
+        Debug.Log($"[Action] {name} type={type} mode={buffTargetMode} target={target?.name} targetFaction={target?.faction}");
         switch (type)
         {
             case Type.Buff:
@@ -151,8 +152,7 @@ public class EnemyAction : ScriptableObject
             int ov = (overrideValues != null && i < overrideValues.Count) ? overrideValues[i] : -1;
             ctx.hasOverride = ov >= 0;
             ctx.overrideValue = ov;
-            ctx.target = target; 
-
+            ctx.target = effect.targetMode == EffectTarget.Self ? self : target;
             effect.Apply(ctx);
         }
 

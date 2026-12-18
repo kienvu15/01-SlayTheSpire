@@ -19,4 +19,4 @@ MonoBehaviour:
   currentCooldown: 0
   effects:
   - {fileID: 11400000, guid: 4556142021b2a484cb3da0191f6ed1b5, type: 2}
-  - {fileID: 11400000, guid: 5b32bffbaf4342c469c60852b68fc87d, type: 2}
+  - {fileID: 11400000, guid: 1f20d2d2fe1035e4ab63d0df12ba2ce8, type: 2}

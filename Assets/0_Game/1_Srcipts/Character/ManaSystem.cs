@@ -53,7 +53,6 @@ public class ManaSystem : MonoBehaviour
         manaPerTurn = playerData.manaPerTurn;
         UpdateManaUI();
     }
-
     public void AddMaxManaBonus(int delta)
     {
         bonusMaxMana += delta;
@@ -61,6 +60,7 @@ public class ManaSystem : MonoBehaviour
         UpdateManaUI();
         EndTurn_Noti();
     }
+
     /// Reset mana mỗi lượt (gọi khi End Turn)
     public void StartTurn()
     {
@@ -87,12 +87,6 @@ public class ManaSystem : MonoBehaviour
     public bool CanPlayCard(CardInstance card)
     {
         return card != null && currentMana >= card.ManaCost;
-    }
-
-    /// Overload cũ: dùng mana gốc (level 1)
-    public bool CanPlayCard(CardData card)
-    {
-        return card != null && currentMana >= card.manaCost;
     }
 
     /// Trừ mana khi chơi card
@@ -186,7 +180,13 @@ public class ManaSystem : MonoBehaviour
         FadeObject(Glow, glowCanvas, ref glowTween, false);
         FadeObject(GlowAnim, glowAnimCanvas, ref glowAnimTween, false);
     }
-
+    public void ReActiveEnturnNoti()
+    {
+        Glow.SetActive(true);
+        Glow.GetComponent<CanvasGroup>().alpha = 0f;
+        GlowAnim.SetActive(true);
+        GlowAnim.GetComponent<CanvasGroup>().alpha = 0f;
+    }
     private void FadeObject(GameObject obj, CanvasGroup canvasGroup, ref Tween tween, bool show)
     {
         if (obj == null || canvasGroup == null) return;

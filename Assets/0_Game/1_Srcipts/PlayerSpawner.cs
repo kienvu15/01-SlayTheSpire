@@ -1,5 +1,6 @@
 ﻿using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class PlayerSpawner : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class PlayerSpawner : MonoBehaviour
     [SerializeField] PlayerSelfCast playerSelfCast;
     [SerializeField] MapUIManager mapUIManager;
     [SerializeField] Discard discard;
+    [SerializeField] Volume globalVolume;
 
     [Header("ToolTest")]
     [SerializeField] CharacterData defaultPlayerData;
@@ -87,6 +89,7 @@ public class PlayerSpawner : MonoBehaviour
         #endregion
 
         mapUIManager.player = playerRef;
+        playerRef.globalVolume = globalVolume;
     }
 
 }

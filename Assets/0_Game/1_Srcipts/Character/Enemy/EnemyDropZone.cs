@@ -1,5 +1,4 @@
-﻿using DG.Tweening;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class EnemyDropZone : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerExitHandler
@@ -38,16 +37,17 @@ public class EnemyDropZone : MonoBehaviour, IDropHandler, IPointerEnterHandler, 
 
         CardData data = display.GetCardData();
 
-        // Không phải SelfCast và cũng không phải OpponentCast
+        // Lá không phải OpponentCast thì không hợp lệ
         isInvalidCardHover = data != null && !data.IsSelfCast();
-
         currentDraggable = draggable;
-        invalidImage.SetActive(isInvalidCardHover);
+        currentDraggable.SetTargetHover(data != null && data.IsOpponentCast()); // đổi màu mũi tên
+        invalidImage.SetActive(isInvalidCardHover);                              // theo logic invalid của bạn
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         isInvalidCardHover = false;
+        if (currentDraggable != null) currentDraggable.SetTargetHover(false); // <-- mới
         currentDraggable = null;
         invalidImage.SetActive(isInvalidCardHover);
     }

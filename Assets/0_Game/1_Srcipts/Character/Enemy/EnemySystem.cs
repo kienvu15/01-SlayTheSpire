@@ -63,4 +63,20 @@ public class EnemySystem : MonoBehaviour
         }
     }
 
+    public void OnEnemyEscaped(EnemyView enemy)
+    {
+        if (enemy.currentSlot != null)
+        {
+            if (enemy.currentSlot.occupant == enemy)
+            {
+                enemy.currentSlot.isOccupied = false;
+                enemy.currentSlot.occupant = null;
+            }
+            enemy.currentSlot = null;
+        }
+
+        enemies.Remove(enemy);
+        StartCoroutine(CheckWaveClear());   // con cuối chạy mất thì vẫn sang wave mới
+    }
+
 }

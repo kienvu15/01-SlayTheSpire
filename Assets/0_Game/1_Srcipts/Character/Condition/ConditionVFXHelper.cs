@@ -1,11 +1,12 @@
-﻿
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 using System.Collections.Generic;
 
 public class ConditionVFXHelper : MonoBehaviour
 {
+    public static ConditionVFXHelper Instance;
+
     [Header("References")]
     [SerializeField] private Canvas canvas;
 
@@ -15,22 +16,14 @@ public class ConditionVFXHelper : MonoBehaviour
     [Header("Pool")]
     [SerializeField] private int initialPoolSize = 2;
 
-    // Config lookup
-    private Dictionary<ConditionType, ConditionVFXConfig> configLookup
-        = new();
-
-    // Pool theo prefab
-    private Dictionary<GameObject, Queue<GameObject>> pools
-        = new();
-
-    // Tween đang chạy
-    private Dictionary<GameObject, Tween> activeTweens
-        = new();
-
+    private Dictionary<ConditionType, ConditionVFXConfig> configLookup = new();     // Config lookup
+    private Dictionary<GameObject, Queue<GameObject>> pools = new();     // Pool theo prefab
+    private Dictionary<GameObject, Tween> activeTweens = new();     // Tween đang chạy
     private RectTransform canvasRect;
 
     private void Awake()
     {
+        Instance = this;
         if (canvas != null)
             canvasRect = canvas.GetComponent<RectTransform>();
 

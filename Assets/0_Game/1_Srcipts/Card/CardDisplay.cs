@@ -19,6 +19,7 @@ public class CardDisplay : MonoBehaviour
     public TMP_Text card_Name;
     public Image artworkImage;
     public GameObject outline_Glow;
+    public GameObject normalGlow;
     public GameObject mana_Container;
     public TMP_Text mana_ConsumeText;  
     public TMP_Text descriptionText;
@@ -97,6 +98,8 @@ public class CardDisplay : MonoBehaviour
             if (mana_ConsumeText == null || cardInstance == null) return;
             bool canPlay = ManaSystem.instance != null && ManaSystem.instance.CanPlayCard(cardInstance);
             mana_ConsumeText.color = canPlay ? Color.white : Color.red;
+            if (normalGlow != null)
+                normalGlow.SetActive(canPlay);
         }
     }
 

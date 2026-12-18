@@ -1,5 +1,4 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 using System.Collections;
 using TMPro;
 
@@ -24,7 +23,8 @@ public enum UIPhase
     None,
     OnBattle,
     PickMECard,
-    AfterBattle
+    AfterBattle,
+    NotReady,
 }
 
 public class GameStage : MonoBehaviour
@@ -33,7 +33,7 @@ public class GameStage : MonoBehaviour
 
     public UIPhase ui_Phase;
     public GamePhase CurrentPhase { get; private set; }
-    public bool isBusy { get; private set; }
+    public bool isBusy;
 
     private void Awake() => Instance = this;
     public void SetBusy(bool value) => isBusy = value;
@@ -69,7 +69,7 @@ public class GameStage : MonoBehaviour
                 break;
 
             case GamePhase.Busy:
-                isBusy = true;
+                BusyStage();
                 break;
 
             case GamePhase.Victory:
@@ -88,14 +88,18 @@ public class GameStage : MonoBehaviour
         if (newStage != GamePhase.Busy)
             isBusy = false;
     }
-
+    // Bussy
+    public void BusyStage()
+    {
+        UIManager.Instance.GameBusyStage();
+    }
     public void FirstTimeBattle()
     {
         UIManager.Instance.dungeon_Master.SetActive(false);
         UIManager.Instance.noti_Text.SetActive(false);
         UIManager.Instance.RelicDisplay_Panel.SetActive(true);
 
-        ManaSystem.instance.HideEndTurnNoti();
+        ManaSystem.instance.ReActiveEnturnNoti();
         UIManager.Instance.ShowBagParent();
 
         UIManager.Instance.LeftHand_Content(true, false);
@@ -120,7 +124,7 @@ public class GameStage : MonoBehaviour
     }
     void BattleTime()
     {
-        ManaSystem.instance.HideEndTurnNoti();
+        //ManaSystem.instance.HideEndTurnNoti();
 
         UIManager.Instance.LeftHand_Content(true, false);
         UIManager.Instance.Bag_Content_Object.SetActive(false);
@@ -161,7 +165,7 @@ public class GameStage : MonoBehaviour
 
     private void OnPlayerTurn()
     {
-        //ManaSystem.instance.EndTurn_Noti();
+        ui_Phase = UIPhase.OnBattle;
     }
 
     private void OnSuggestEndTurn()
@@ -171,8 +175,7 @@ public class GameStage : MonoBehaviour
 
     private void OnEnemyTurn()
     {
-        // Ẩn thông báo khi enemy bắt đầu lượt
-        //ManaSystem.instance.HideEndTurnNoti();
+        ui_Phase = UIPhase.NotReady;
     }
 
     public void StartPlayerTurn()
@@ -211,6 +214,7 @@ public class GameStage : MonoBehaviour
         UIManager.Instance.playerHand_Anim_Helper.DisappearMoveDown();
         yield return new WaitForSeconds(0.3f);
         Deck.instance.DestroyAndClearHand();
+        Deck.instance.EndBattleCleanup();
         Discard.Instance.Clear();
 
         UIManager.Instance.lootAnim_Helper.gameObject.SetActive(true);

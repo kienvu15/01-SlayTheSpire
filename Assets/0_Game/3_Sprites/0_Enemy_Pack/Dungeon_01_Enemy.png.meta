@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: 18a0a0631795e9e47abf0d24ba849129
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -955258194994200645
+    second: Dungeon_01_Enemy_0
+  - first:
+      213: 9093242578344525275
+    second: Dungeon_01_Enemy_1
+  - first:
+      213: 2508014241564594668
+    second: Dungeon_01_Enemy_2
+  - first:
+      213: -3597692578975150750
+    second: Dungeon_01_Enemy_3
+  - first:
+      213: -6352164537179573169
+    second: Dungeon_01_Enemy_4
+  - first:
+      213: -299984705623990097
+    second: Dungeon_01_Enemy_5
+  - first:
+      213: -1984079094230885698
+    second: Dungeon_01_Enemy_6
+  - first:
+      213: 1276460867663949816
+    second: Dungeon_01_Enemy_7
+  - first:
+      213: 7582439214240886522
+    second: Dungeon_01_Enemy_8
+  - first:
+      213: -6419266046666866388
+    second: Dungeon_01_Enemy_9
+  - first:
+      213: -8673291647850839699
+    second: Dungeon_01_Enemy_10
+  - first:
+      213: 4548902661637865357
+    second: Dungeon_01_Enemy_11
+  - first:
+      213: 1210817951339359634
+    second: Dungeon_01_Enemy_12
+  - first:
+      213: 5705822163357463465
+    second: Dungeon_01_Enemy_13
+  - first:
+      213: -7939399692596804498
+    second: Dungeon_01_Enemy_14
+  - first:
+      213: -8801005907317579528
+    second: Dungeon_01_Enemy_15
+  - first:
+      213: -285804238100492104
+    second: Dungeon_01_Enemy_16
+  - first:
+      213: -4177268461274651285
+    second: Dungeon_01_Enemy_17
+  - first:
+      213: 3779738208503558418
+    second: Dungeon_01_Enemy_18
+  - first:
+      213: 6787445823682323762
+    second: Dungeon_01_Enemy_19
+  - first:
+      213: -8263964096553904280
+    second: Dungeon_01_Enemy_20
+  - first:
+      213: -1529321075117048831
+    second: Dungeon_01_Enemy_21
+  - first:
+      213: 3759887941361274630
+    second: Dungeon_01_Enemy_22
+  - first:
+      213: 9075279219645297120
+    second: Dungeon_01_Enemy_23
+  - first:
+      213: -3476880301818865733
+    second: Dungeon_01_Enemy_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Harpia S\u0119pia"
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 2074
+        width: 438
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbff69a9bbd3eb2f0800000000000000
+      internalID: -955258194994200645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kocur Pancerny
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 2070
+        width: 298
+        height: 422
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bddbeaa62ffa13e70800000000000000
+      internalID: 9093242578344525275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Oczogrzyb
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 2063
+        width: 369
+        height: 415
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce114182aa14ec220800000000000000
+      internalID: 2508014241564594668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kikimora Robotnica
+      rect:
+        serializedVersion: 2
+        x: 1583
+        y: 2060
+        width: 397
+        height: 430
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26d802b29ad621ec0800000000000000
+      internalID: -3597692578975150750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Obdartek
+      rect:
+        serializedVersion: 2
+        x: 2148
+        y: 2056
+        width: 252
+        height: 448
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f44f396320498d7a0800000000000000
+      internalID: -6352164537179573169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mleko Krwawe
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 1589
+        width: 424
+        height: 403
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa06b37ef7d36dbf0800000000000000
+      internalID: -299984705623990097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mleko Topielne
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 1598
+        width: 420
+        height: 392
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebad61e63922774e0800000000000000
+      internalID: -1984079094230885698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Je\u017C Ogniowy"
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 1567
+        width: 412
+        height: 443
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ffebca6566e6b110800000000000000
+      internalID: 1276460867663949816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Je\u017C Krwawy"
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 1566
+        width: 406
+        height: 444
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afee1d7ba4c3a3960800000000000000
+      internalID: 7582439214240886522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Ba\u0142wan Drewniany"
+      rect:
+        serializedVersion: 2
+        x: 2184
+        y: 1560
+        width: 181
+        height: 445
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2102b19a8f2ae6a0800000000000000
+      internalID: -6419266046666866388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galareta Zielona
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 1117
+        width: 339
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d610d78033742a780800000000000000
+      internalID: -8673291647850839699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pomiot
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1117
+        width: 414
+        height: 325
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ff0c0aed2f02f30800000000000000
+      internalID: 4548902661637865357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "P\u0142aczki"
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 1081
+        width: 417
+        height: 432
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29daf35f280bdc010800000000000000
+      internalID: 1210817951339359634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Kikimora Matka
+      rect:
+        serializedVersion: 2
+        x: 1555
+        y: 1122
+        width: 440
+        height: 345
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a3f87ed6072f2f40800000000000000
+      internalID: 5705822163357463465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Ba\u0142wan Kamienny"
+      rect:
+        serializedVersion: 2
+        x: 2189
+        y: 1068
+        width: 175
+        height: 440
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e640ce85b0691d190800000000000000
+      internalID: -7939399692596804498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Zmora
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 576
+        width: 443
+        height: 432
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f0a83cc1cb8cd580800000000000000
+      internalID: -8801005907317579528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skrzat Mieczowy
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 576
+        width: 429
+        height: 416
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b018b84f8e980cf0800000000000000
+      internalID: -285804238100492104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Looter
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 587
+        width: 409
+        height: 392
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b652842777c5706c0800000000000000
+      internalID: -4177268461274651285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gargulec Mchowy
+      rect:
+        serializedVersion: 2
+        x: 1558
+        y: 609
+        width: 438
+        height: 420
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21173ddefd3547430800000000000000
+      internalID: 3779738208503558418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Ba\u0142wan Topielny"
+      rect:
+        serializedVersion: 2
+        x: 2191
+        y: 576
+        width: 162
+        height: 446
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2352bc4e30ad13e50800000000000000
+      internalID: 6787445823682323762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gargulec Piekielny
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 116
+        width: 448
+        height: 425
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86792544070805d80800000000000000
+      internalID: -8263964096553904280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Skrzat Nocny
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 85
+        width: 432
+        height: 421
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c312ab592c6cae0800000000000000
+      internalID: -1529321075117048831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wiwerna
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 85
+        width: 434
+        height: 456
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f0d14792ecd2430800000000000000
+      internalID: 3759887941361274630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Krwawnica
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 85
+        width: 412
+        height: 439
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e1317c0e5ed1fd70800000000000000
+      internalID: 9075279219645297120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Arachas K\u0142owy"
+      rect:
+        serializedVersion: 2
+        x: 2044
+        y: 96
+        width: 455
+        height: 428
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb7988b69c3afbfc0800000000000000
+      internalID: -3476880301818865733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c8612092cb3eb9a438b93e60db5295e2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "Arachas K\u0142owy": -3476880301818865733
+      "Ba\u0142wan Drewniany": -6419266046666866388
+      "Ba\u0142wan Kamienny": -7939399692596804498
+      "Ba\u0142wan Topielny": 6787445823682323762
+      Galareta Zielona: -8673291647850839699
+      Gargulec Mchowy: 3779738208503558418
+      Gargulec Piekielny: -8263964096553904280
+      "Harpia S\u0119pia": -955258194994200645
+      "Je\u017C Krwawy": 7582439214240886522
+      "Je\u017C Ogniowy": 1276460867663949816
+      Kikimora Matka: 5705822163357463465
+      Kikimora Robotnica: -3597692578975150750
+      Kocur Pancerny: 9093242578344525275
+      Krwawnica: 9075279219645297120
+      Looter: -4177268461274651285
+      Mleko Krwawe: -299984705623990097
+      Mleko Topielne: -1984079094230885698
+      Obdartek: -6352164537179573169
+      Oczogrzyb: 2508014241564594668
+      Pomiot: 4548902661637865357
+      "P\u0142aczki": 1210817951339359634
+      Skrzat Mieczowy: -285804238100492104
+      Skrzat Nocny: -1529321075117048831
+      Wiwerna: 3759887941361274630
+      Zmora: -8801005907317579528
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

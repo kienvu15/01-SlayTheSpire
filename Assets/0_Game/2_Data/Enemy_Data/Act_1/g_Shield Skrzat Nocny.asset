@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3793ed6d1b6c36d4497c7d8bc3703ec7, type: 3}
+  m_Name: g_Shield Skrzat Nocny
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: Shield Skrzat Nocny
+  maxHP: {x: 12, y: 17}
+  base_DEF: 0
+  base_SPD: 15
+  maxConditions: 5
+  enemySprite: {fileID: -1529321075117048831, guid: 18a0a0631795e9e47abf0d24ba849129, type: 3}
+  rotation: {x: 0, y: 0, z: 0}
+  enemySprite_Position: {x: 0, y: 0}
+  CanvasHieght: 383.47
+  hpSlider_Hieght: 140
+  hpSlider_Position: {x: 0, y: 0}
+  CardDrop: {x: 314.76, y: 266.13}
+  CardDropPosition: {x: 0, y: -11.6}
+  local_Scale: {x: 0.9, y: 0.9, z: 0.9}
+  avatar_localScale: {x: 0.7, y: 0.7, z: 0.7}
+  enemy_Intend_Position: {x: 0, y: -80}
+  targetHelper: {x: 0, y: -76}
+  isBoss: 0
+  passives: []
+  canBeMoved: 1
+  actionPatternAssets:
+  - {fileID: 11400000, guid: 3e94a74e6d5c8bc42bfde9802a8829b8, type: 2}
+  - {fileID: 11400000, guid: 3e94a74e6d5c8bc42bfde9802a8829b8, type: 2}
+  - {fileID: 11400000, guid: 3e94a74e6d5c8bc42bfde9802a8829b8, type: 2}
+  - {fileID: 11400000, guid: e3097f096604e3249ab4efbe0ff291c5, type: 2}
+  overrideValuesPattern:
+  - values: 07000000
+    overrideCooldown: 1
+  - values: 08000000
+    overrideCooldown: 1
+  - values: 0b000000
+    overrideCooldown: 1
+  - values: 07000000
+    overrideCooldown: 0

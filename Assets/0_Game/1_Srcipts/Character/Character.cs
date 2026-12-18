@@ -30,7 +30,7 @@ public class Character : MonoBehaviour
     [SerializeField] private float chipSpeed = 0.5f;     
 
     [Header("Conditions")]
-    public ConditionVFXHelper VFX;
+    //public ConditionVFXHelper VFX;
     public int maxConditions;
     public ConditionPanelUI conditionPanelUI;
     private List<Condition> activeConditions = new List<Condition>();
@@ -52,8 +52,9 @@ public class Character : MonoBehaviour
     public bool HasAnyCondition => activeConditions.Count > 0;
     public bool HasCondition(ConditionType type) => activeConditions.Exists(c => c.type == type);
     public int ConditionCount => activeConditions.Count;
+    protected virtual void OnConditionApplied(Condition cond, bool isFromPlayer) { }
 
-    protected virtual void Start(){  }
+    protected virtual void Start() {}
     public void Init_HP_UI()
     {
         if (hpBar != null)
@@ -74,6 +75,8 @@ public class Character : MonoBehaviour
 
         float newValue = (float)stats.currentHP / stats.maxHP;
         hpBar.value = newValue;
+
+        
 
         if (hpChipBar != null)
         {
@@ -162,10 +165,9 @@ public class Character : MonoBehaviour
         {
             int absorbed = Mathf.Min(stats.shield, remaining);
             stats.shield -= absorbed;
-            remaining -= absorbed;
-            UpdateShieldUI();
+            remaining -= absorbed;            
         }
-
+        shieldBar.gameObject.SetActive(stats.shield > 0);
         if (remaining > 0)
         {
             // ===== Multiplier từ Conditions =====
@@ -210,6 +212,7 @@ public class Character : MonoBehaviour
     // Cập nhật Method AddShield
     public virtual void AddShield(int amount, CardType vfxType = CardType.Special)
     {
+        Debug.Log("Gain Shiled");
         SoundManager.Instance.Play("ShieldActivate");
         if (relicManager != null)
             relicManager.ApplyOnAddShield(this, ref amount);
@@ -222,10 +225,9 @@ public class Character : MonoBehaviour
         if (finalShield > 0)
         {
             stats.shield += finalShield;
-            //Debug.Log($"[AddShield] {name} gained {finalShield} shield (base {amount}, multiplier {multiplier})");
             UpdateUI();
-            UpdateShieldUI();
-            //PlayImpact(this, vfxType, ImpactEffectKind.Shield);
+            //UpdateShieldUI();
+            shieldBar.gameObject.SetActive(true);
         }
     }
 
@@ -383,7 +385,6 @@ public class Character : MonoBehaviour
     {
         if (relicManager != null && relicManager.IsConditionBlocked(this, newCondition.type))
         {
-            Debug.Log($"[Condition] {name} is immune to {newCondition.type} (relic)");
             return;
         }
         bool isSelfApplied = isFromPlayer == (this is Player);
@@ -394,17 +395,12 @@ public class Character : MonoBehaviour
                 if (skill.TryBlockCondition())
                 {
                     Debug.Log($"[Condition] {name} resisted {newCondition.type} ({skill.stacks} stacks left)");
-
                     if (skill.stacks <= 0)
                     {
                         skillPanelUI?.RemoveSkill(skill.type);
                         activeSkills.Remove(skill);
                     }
-                    else
-                    {
-                        skillPanelUI?.UpdateStacks(skill.type, skill.stacks);
-                    }
-                    return;
+                    else{skillPanelUI?.UpdateStacks(skill.type, skill.stacks);} return;
                 }
             }
         }
@@ -442,10 +438,12 @@ public class Character : MonoBehaviour
                 clone.owner = (this is Player) ? ConditionOwner.PlayerOnSelf : ConditionOwner.Player;
             else
                 clone.owner = (this is EnemyView) ? ConditionOwner.EnemyOnSelf : ConditionOwner.Enemy;
-            activeConditions.Add(clone);
-            Debug.Log($"[Condition] Added {clone.type} ({clone.duration} turns) from {clone.owner}");
+
+            clone.justApplied = true;
+            activeConditions.Add(clone);           // Debug.Log($"[Condition] Added {clone.type} ({clone.duration} turns) from {clone.owner}");
         }
-        VFX.Play(this, newCondition.type);
+        OnConditionApplied(newCondition, isFromPlayer);
+        ConditionVFXHelper.Instance.Play(this, newCondition.type);
         if (conditionPanelUI != null)
             conditionPanelUI.UpdateConditions(activeConditions);
     }
@@ -486,6 +484,7 @@ public class Character : MonoBehaviour
             var cond = activeConditions[i];
             if (cond.owner == ConditionOwner.EnemyOnSelf)
             {
+                if (cond.justApplied) { cond.justApplied = false; continue; }
                 cond.duration--;
                 if (cond.duration <= 0)
                 {
@@ -671,6 +670,13 @@ public class Character : MonoBehaviour
         return targetHelper != null
             ? targetHelper.position
             : transform.position;
+    }
+    public bool IsCardTypeBlocked(CardType cardType)
+    {
+        foreach (var cond in activeConditions)
+            if (cond.BlocksCardType(cardType))
+                return true;
+        return false;
     }
 
     // RANDOM MINI SYSTEM

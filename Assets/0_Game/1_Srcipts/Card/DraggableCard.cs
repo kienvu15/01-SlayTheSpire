@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using UnityEngine.EventSystems;
 using System.Collections;
+using DG.Tweening;
+
 public class DraggableCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     public DraggableCard originalCard;
@@ -12,13 +14,21 @@ public class DraggableCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     public PlayerSelfCast playSelfCast;
     private HandLayout handLayout;
 
+    [Header("Targeting (Slay the Spire style)")]
+    [Range(0f, 1f)] public float targetingStartY = 0.3f; // tỉ lệ chiều cao màn hình
+    public float snapDuration = 0.15f;
+    private TargetingArrow targetingArrow;
+    private bool useTargeting;   // lá này cần chọn mục tiêu
+    private bool isTargeting;    // đang snap + hiện mũi tên
+    private bool hoverEnemy;
+
     [Header("Routine")]
     private Coroutine manaCheckCoroutine;
     private float manaRevertDelay = 0.2f;
 
-    private Canvas canvas;               
-    private RectTransform rectTransform; 
-    private CanvasGroup canvasGroup;     
+    private Canvas canvas;
+    private RectTransform rectTransform;
+    private CanvasGroup canvasGroup;
     private Transform originalBox;
     private bool validDrop = false;
 
@@ -31,12 +41,53 @@ public class DraggableCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
         playSelfCast = GameObject.Find("PlayerSelfCast")?.GetComponent<PlayerSelfCast>();
         PlaySelfCast = playSelfCast != null ? playSelfCast.GetComponent<CanvasGroup>() : null;
+
+        targetingArrow = FindAnyObjectByType<TargetingArrow>();
     }
 
     void Start()
     {
         if (PlaySelfCast != null)
             PlaySelfCast.blocksRaycasts = false;
+    }
+
+    // EnemyDropZone gọi hàm này để đổi màu mũi tên khi trỏ vào enemy
+    public void SetTargetHover(bool value) => hoverEnemy = value;
+
+    private void EnterTargeting()
+    {
+        isTargeting = true;
+
+        DOTween.Kill(this);
+        rectTransform.DOMove(targetingArrow.snapPoint.position, snapDuration)
+            .SetEase(Ease.OutCubic).SetTarget(this);
+        rectTransform.DOLocalRotateQuaternion(Quaternion.identity, snapDuration)
+            .SetEase(Ease.OutCubic).SetTarget(this);
+
+        targetingArrow.Show(targetingArrow.snapPoint.position);
+    }
+
+    private void ExitTargeting(PointerEventData eventData)
+    {
+        isTargeting = false;
+        hoverEnemy = false;
+        targetingArrow.Hide();
+
+        // Bay lại về chỗ con trỏ rồi tiếp tục kéo bình thường
+        DOTween.Kill(this);
+        RectTransformUtility.ScreenPointToWorldPointInRectangle(
+            canvas.transform as RectTransform, eventData.position,
+            eventData.pressEventCamera, out Vector3 world);
+        rectTransform.DOMove(world, snapDuration * 0.7f)
+            .SetEase(Ease.OutCubic).SetTarget(this);
+    }
+
+    private void CleanupTargeting()
+    {
+        if (targetingArrow != null) targetingArrow.Hide();
+        DOTween.Kill(this);
+        isTargeting = false;
+        hoverEnemy = false;
     }
 
     private void UpdateSelfCastHover(PointerEventData eventData)
@@ -103,7 +154,11 @@ public class DraggableCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
             return false;
 
         CardInstance currentCard = cardDisplay.cardInstance;
-
+        if (caster != null && caster.IsCardTypeBlocked(currentCard.data.cardType))
+        {
+            Debug.Log($"[Card Requirement] {caster.name} bị Entangled, không thể chơi {currentCard.data.cardName}");
+            return false;
+        }
         List<CardInstance> remainingCards =
             Deck.instance.GetRemainingHandInstances(currentCard);
 
@@ -136,7 +191,19 @@ public class DraggableCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        // Chặn kéo nếu bị Entangled
+        Character player = FindAnyObjectByType<Player>(); // hoặc dùng reference có sẵn của bạn
+        if (player != null && cardDisplay != null && cardDisplay.cardInstance != null
+            && player.IsCardTypeBlocked(cardDisplay.cardInstance.data.cardType))
+        {
+            eventData.pointerDrag = null; // hủy drag
+            return;
+        }
+
         validDrop = false;
+        useTargeting = false;
+        isTargeting = false;
+        hoverEnemy = false;
 
         originalBox = transform.parent;
         handLayout = originalBox.GetComponent<HandLayout>();
@@ -145,18 +212,17 @@ public class DraggableCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
             handLayout.PreviewDragCard(gameObject);
 
         transform.SetParent(canvas.transform, true);
-
         canvasGroup.blocksRaycasts = false;
 
         if (cardDisplay != null && cardDisplay.cardInstance != null)
         {
             CardData data = cardDisplay.cardInstance.data;
-
             if (PlaySelfCast != null)
             {
-                PlaySelfCast.blocksRaycasts =
-                    data.IsSelfCast() || data.IsAllCast();
+                PlaySelfCast.blocksRaycasts = data.IsSelfCast() || data.IsAllCast();
             }
+            // Chỉ lá nhắm vào enemy mới dùng mũi tên (chỉnh điều kiện nếu cần)
+            useTargeting = targetingArrow != null && !data.isUnplayable && data.IsOpponentCast() && !data.IsSelfCast() && !data.IsAllCast();
         }
 
         if (manaCheckCoroutine != null)
@@ -173,6 +239,22 @@ public class DraggableCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     public void OnDrag(PointerEventData eventData)
     {
+        if (useTargeting)
+        {
+            bool above = eventData.position.y > Screen.height * targetingStartY;
+
+            if (above && !isTargeting) EnterTargeting();
+            else if (!above && isTargeting) ExitTargeting(eventData);
+
+            if (isTargeting)
+            {
+                // Bài đứng yên, chỉ mũi tên chạy theo con trỏ
+                targetingArrow.UpdateArrow(
+                    eventData.position, eventData.pressEventCamera, hoverEnemy);
+                return;
+            }
+        }
+
         rectTransform.anchoredPosition += eventData.delta / canvas.scaleFactor;
 
         UpdateSelfCastHover(eventData);
@@ -180,6 +262,8 @@ public class DraggableCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        CleanupTargeting();
+
         if (manaCheckCoroutine != null)
         {
             StopCoroutine(manaCheckCoroutine);
@@ -205,6 +289,9 @@ public class DraggableCard : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
 
     public void RevertToHand()
     {
+        CleanupTargeting();
+        useTargeting = false; // tránh vào lại targeting nếu đang bị revert giữa lúc kéo
+
         transform.SetParent(originalBox, true);
 
         canvasGroup.blocksRaycasts = true;

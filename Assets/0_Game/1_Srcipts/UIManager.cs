@@ -1,5 +1,4 @@
 ﻿using DG.Tweening;
-using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -56,11 +55,12 @@ public class UIManager : MonoBehaviour
 
     [Header("Ref")]
     public MidMatch_Manager midMatch_Manager;
-    public Animator Transition_Animator;
     public Transform Instaniate_Helper_Transform;
     public Animator PlayerTurn_Noti;
     public GameObject slotManager;
     public GameObject RelicDisplay_Panel;
+    public CanvasGroup hand_CanvasGroup;
+    public TextMeshProUGUI[] textAplha_Busy_Help;
 
     [Header("Enter Room Effects")]
     public GameObject enterRoom_ButtonGlow;
@@ -84,11 +84,23 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject pickMeCardPanel;
 
     [Header("UI Anim Helper")]
+    public UIAnimHelper EndTurnAnim_Helper;
     public UIAnimHelper discardAnim_Helper;
     public UIAnimHelper pileDeckAnim_Helper;
     public UIAnimHelper manaAnim_Helper;
     public UIAnimHelper playerHand_Anim_Helper;
     public UIAnimHelper lootAnim_Helper;
+    public UIAnimHelper bagContainer;
+
+    [Header("Visual Helper")]
+    public Animator HP_Info;
+    public Image hpCriticalImage;
+    public CanvasGroup hpCriticalCanvasGroup;
+    public Transform block_info;
+
+    [Header("Transition")]
+    public Animator Transition_Animator;
+    public Animator Transition_Animator_OnGame;
 
     /// <summary>
     /// ///
@@ -162,6 +174,25 @@ public class UIManager : MonoBehaviour
 
     }
 
+    #region BusyStage
+    public void GameBusyStage()
+    {
+        hand_CanvasGroup.interactable = false;
+        endTurn_Button.GetComponentInChildren<TextMeshProUGUI>().text = "EnemyTurn";
+        foreach (var obj in textAplha_Busy_Help)
+        {
+            obj.alpha = 0.5f;
+        }
+    }
+    public void UnBusyStage()
+    {
+        hand_CanvasGroup.interactable = true;
+        foreach (var obj in textAplha_Busy_Help)
+        {
+            obj.alpha = 1f;
+        }
+    }
+    #endregion
     #region LeftHand_Content
     public void LeftHand_Content(bool group1, bool group2)
     {
@@ -277,35 +308,47 @@ public class UIManager : MonoBehaviour
     }
     #endregion
     #region Bag
-    public void BagButton_CallBack()
-    {
-        Bag_Content_Object.SetActive(!Bag_Content_Object.activeSelf);
-        endTurn_Parent.SetActive(!Bag_Content_Object.activeSelf);
-        endTurn_Button_Glow.SetActive(!Bag_Content_Object.activeSelf);
-        endTurn_Outline_Glow.SetActive(!Bag_Content_Object.activeSelf);
-        slotManager.SetActive(!Bag_Content_Object.activeSelf);
-    }
-
     // BattleStage
     public void BagButton_CallBack_BattleStage()
     {
-        Bag_Content_Object.SetActive(!Bag_Content_Object.activeSelf);
+        Bag_Content_Object.SetActive(true);
+        bagContainer.AppearMoveUp();
 
-        endTurn_Parent.SetActive(!Bag_Content_Object.activeSelf);
-        drawPile_Button.SetActive(!Bag_Content_Object.activeSelf);
-        manaParent.SetActive(!Bag_Content_Object.activeSelf);
-        discardPile_Button.SetActive(!Bag_Content_Object.activeSelf);
-        Player_Hand.SetActive(!Bag_Content_Object.activeSelf);
+        EndTurnAnim_Helper.DisappearToRight();
+        pileDeckAnim_Helper.DisappearToRight();
+        discardAnim_Helper.DisappearToRight();
+        manaAnim_Helper.DisappearMoveDown();
+        playerHand_Anim_Helper.DisappearMoveDown();
 
-        slotManager.SetActive(!Bag_Content_Object.activeSelf);
-        RelicDisplay_Panel.SetActive(!Bag_Content_Object.activeSelf);
+        slotManager.SetActive(false);
+        RelicDisplay_Panel.SetActive(false);
 
-        if(Bag_Content_Object.activeSelf == false)
-        {
-            CardInfo_Help(false);
-            RelicDisplay.DeselectCurrent();
-        }
+        Bagback_Button.onClick.RemoveAllListeners();
+        Bagback_Button.onClick.AddListener(() => Close_BagButton_CallBack_BattleStage());
+
+        bag_Button.onClick.RemoveAllListeners();
+        bag_Button.onClick.AddListener(() => Close_BagButton_CallBack_BattleStage());
     }
+    public void Close_BagButton_CallBack_BattleStage()
+    {
+        bagContainer.DisappearMoveDown();
+
+        EndTurnAnim_Helper.AppearFromRight();
+        pileDeckAnim_Helper.AppearFromRight();
+        discardAnim_Helper.AppearFromRight();
+        manaAnim_Helper.AppearMoveUp();
+        playerHand_Anim_Helper.AppearMoveUp();
+
+        slotManager.SetActive(true);
+        RelicDisplay_Panel.SetActive(true);
+       
+        CardInfo_Help(false);
+        RelicDisplay.DeselectCurrent();
+
+        bag_Button.onClick.RemoveAllListeners();
+        bag_Button.onClick.AddListener(() => BagButton_CallBack_BattleStage());
+    }
+
     // PickMeCard
     public void BagButton_CallBack_PickMeCard()
     {
@@ -415,6 +458,7 @@ public class UIManager : MonoBehaviour
     public void FirstTime_Embrace()
     {
         Bag_Content_Object.SetActive(true);
+        bagContainer.AppearFromLeft();
         endTurn_Button_Glow.SetActive(false);
         endTurn_Outline_Glow.SetActive(false);
         LeftHand_Content(false, true);
@@ -423,13 +467,13 @@ public class UIManager : MonoBehaviour
         {
             buttonGlows[i].SetActive(i == 1);
         }
-
+        bag_Button.onClick.RemoveAllListeners();
+        bag_Button.onClick.AddListener(() => MapBackButton());  
     }
     public void MapBackButton() 
     {
         Debug.Log("The Box");
-        //PlayerHand(true);
-        Bag_Content_Object.SetActive(false);
+        bagContainer.DisappearToLeft();
         endTurn_Parent.SetActive(true);
         endTurn_Button.gameObject.SetActive(true);
 
@@ -444,10 +488,14 @@ public class UIManager : MonoBehaviour
         endTurn_Outline_Glow.SetActive(true);
 
         slotManager.SetActive(true);
+        bag_Button.onClick.RemoveAllListeners();
+        bag_Button.onClick.AddListener(() => FirstTime_Embrace());
     }
+
     public void MapBackButton_Battle()
     {
-        Bag_Content_Object.SetActive(false);
+        bagContainer.DisappearMoveDown();
+        //Bag_Content_Object.SetActive(false);
         endTurn_Parent.gameObject.SetActive(true);
         manaParent.SetActive(true);
         LeftHand_Content(true, false);

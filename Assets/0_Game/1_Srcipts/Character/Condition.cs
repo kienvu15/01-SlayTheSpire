@@ -33,9 +33,9 @@ public class Condition
     public int duration = 1;       
     public int level = 1;
     public ConditionOwner owner;
+    [System.NonSerialized] public bool justApplied;
 
     public Condition Clone() => (Condition)MemberwiseClone();
-
     public void OnTurn(Character character)
     {
         switch (type)
@@ -50,12 +50,10 @@ public class Condition
                 break;
         }
     }
-
     public void OnExpire(Character character)
     {
         Debug.Log($"[Condition] {type} expired on {character.name}");
     }
-
     public float GetDodgeChance()
     {
         switch (type)
@@ -65,7 +63,6 @@ public class Condition
         }
         return 0f;
     }
-
     public float GetAttackerMissChance()
     {
         switch (type)
@@ -77,7 +74,6 @@ public class Condition
         }
         return 0f;
     }
-
     public float Get_Damage_Deal_Multiplier()
     {
         switch (type)
@@ -87,7 +83,6 @@ public class Condition
         }
         return 1f;
     }
-
     public float GetDamageTakenMultiplier()
     {
         switch (type)
@@ -97,7 +92,6 @@ public class Condition
         }
         return 1f;
     }
-
     public float GetShieldGainMultiplier()
     {
         switch (type)
@@ -107,7 +101,6 @@ public class Condition
         }
         return 1f;
     }
-
     public bool ForceCritical()
     {
         switch (type)
@@ -119,7 +112,15 @@ public class Condition
         }
         return false;
     }
-
+    public bool BlocksCardType(CardType cardType)
+    {
+        switch (type)
+        {
+            case ConditionType.Entangled:
+                return cardType == CardType.Mellee || cardType == CardType.Ranged;
+        }
+        return false;
+    }
     public bool IsImmune()
     {
         return type == ConditionType.Immunity;

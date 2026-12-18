@@ -30,10 +30,16 @@ public class EffectContext
     public List<CardInstance> discardedCards = new List<CardInstance>();
 
     public int GetValue(int baseValue) => hasOverride ? overrideValue : baseValue;
+
 }
 
+public enum EffectTarget { Default, Self, Target }
 public abstract class EffectData : ScriptableObject
 {
+    [Header("Enemy Action")]
+    [Tooltip("Dùng khi effect nằm trong EnemyAction. Default = theo target của action.")]
+    public EffectTarget targetMode = EffectTarget.Default;
+
     public virtual bool RequiresTarget => false;
     public virtual bool CountsAsIntend => false;
 

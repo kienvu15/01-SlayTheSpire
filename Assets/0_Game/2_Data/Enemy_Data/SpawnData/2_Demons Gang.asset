@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c79d2261109b7f74096129ea3f8f2693, type: 3}
+  m_Name: 2_Demons Gang
+  m_EditorClassIdentifier: 
+  encounterName: Demons Gang
+  encounterType: 0
+  chance: 6.25
+  waves:
+  - shuffleSlots: 1
+    enemies:
+    - pickMode: 1
+      enemyData: {fileID: 0}
+      pool:
+      - {fileID: 11400000, guid: 1a4bef1a9b332ea48929b260a0c0a4bf, type: 2}
+      - {fileID: 11400000, guid: 148f2c0166a462443a22f67e92df7f60, type: 2}
+      - {fileID: 11400000, guid: 4a8b413394ba1be468897d96f33b450d, type: 2}
+      - {fileID: 11400000, guid: 4dfc37e5044ee9e44a9c5244a23b81eb, type: 2}
+      slotIndex: 0
+    - pickMode: 1
+      enemyData: {fileID: 0}
+      pool:
+      - {fileID: 11400000, guid: 1a4bef1a9b332ea48929b260a0c0a4bf, type: 2}
+      - {fileID: 11400000, guid: 148f2c0166a462443a22f67e92df7f60, type: 2}
+      - {fileID: 11400000, guid: 4a8b413394ba1be468897d96f33b450d, type: 2}
+      - {fileID: 11400000, guid: 4dfc37e5044ee9e44a9c5244a23b81eb, type: 2}
+      slotIndex: 1
+    - pickMode: 1
+      enemyData: {fileID: 0}
+      pool:
+      - {fileID: 11400000, guid: 1a4bef1a9b332ea48929b260a0c0a4bf, type: 2}
+      - {fileID: 11400000, guid: 148f2c0166a462443a22f67e92df7f60, type: 2}
+      - {fileID: 11400000, guid: 4a8b413394ba1be468897d96f33b450d, type: 2}
+      - {fileID: 11400000, guid: 4dfc37e5044ee9e44a9c5244a23b81eb, type: 2}
+      slotIndex: 2

@@ -377,6 +377,17 @@ public class Deck : MonoBehaviour
     }
 
     // Gọi khi kết thúc trận
+    public void EndBattleCleanup()
+    {
+        var deck = Deck.instance;
+
+        //deck.DestroyAndClearHand();          // tay: ClearTemporaryCards KHÔNG đụng tới GameObject trên tay
+        deck.ClearTemporaryCards();          // xóa lá tạm khỏi deck / allCards / discard
+        deck.ClearExhaustPile();             // exhaust pile chỉ sống trong 1 trận
+        deck.ResetTemporaryUpgrades();       // nâng cấp tạm (UpgradeTemp)
+        deck.ResetTemporarilyRemovedCards(); // lá bị "loại tạm thời" (RemoveTemporaryCard) quay lại
+    }
+
     public void ResetTemporaryUpgrades()
     {
         foreach (var card in allCards)

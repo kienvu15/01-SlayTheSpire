@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3793ed6d1b6c36d4497c7d8bc3703ec7, type: 3}
+  m_Name: r_Galareta Zielone
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: Galareta Zielone
+  maxHP: {x: 64, y: 73}
+  base_DEF: 0
+  base_SPD: 30
+  maxConditions: 5
+  enemySprite: {fileID: -8673291647850839699, guid: 18a0a0631795e9e47abf0d24ba849129, type: 3}
+  rotation: {x: 0, y: 0, z: 0}
+  enemySprite_Position: {x: 0, y: 0}
+  CanvasHieght: 503
+  hpSlider_Hieght: 340
+  hpSlider_Position: {x: 0, y: 0}
+  CardDrop: {x: 438.67, y: 426.59}
+  CardDropPosition: {x: 0, y: 0}
+  local_Scale: {x: 0.9, y: 0.9, z: 0.9}
+  avatar_localScale: {x: 1.3, y: 1.3, z: 1.3}
+  enemy_Intend_Position: {x: 0, y: -47}
+  targetHelper: {x: 0, y: -50}
+  isBoss: 0
+  passives:
+  - {fileID: 11400000, guid: b47361aa5b5782f459fb9ddbd9da390c, type: 2}
+  canBeMoved: 1
+  actionPatternAssets:
+  - {fileID: 11400000, guid: e3097f096604e3249ab4efbe0ff291c5, type: 2}
+  - {fileID: 11400000, guid: e3097f096604e3249ab4efbe0ff291c5, type: 2}
+  - {fileID: 11400000, guid: d302a99b6c54875478c87e068e85fe9c, type: 2}
+  - {fileID: 11400000, guid: 7d3d2814f67c53e42b16ebe417c4e8c9, type: 2}
+  overrideValuesPattern:
+  - values: 10000000
+    overrideCooldown: 0
+  - values: 12000000
+    overrideCooldown: 1
+  - values: 02000000
+    overrideCooldown: 2
+  - values: 1200000002000000
+    overrideCooldown: 2
